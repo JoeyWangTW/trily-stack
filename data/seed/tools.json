@@ -1,0 +1,453 @@
+{
+  "schema_version": "1.0",
+  "tools": [
+    {
+      "id": "claude-opus",
+      "name": "Claude Opus",
+      "kinds": [
+        "model"
+      ],
+      "trend": "rising",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "claude-sonnet",
+      "name": "Claude Sonnet",
+      "kinds": [
+        "model"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "gpt",
+      "name": "GPT",
+      "kinds": [
+        "model"
+      ],
+      "trend": "rising",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "kinds": [
+        "model"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "kinds": [
+        "model"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi",
+      "kinds": [
+        "model"
+      ],
+      "trend": "rising",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "kinds": [
+        "model"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "glm",
+      "name": "GLM",
+      "kinds": [
+        "model"
+      ],
+      "trend": "rising",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "qwen",
+      "name": "Qwen",
+      "kinds": [
+        "model"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "kinds": [
+        "harness",
+        "personal_agent"
+      ],
+      "trend": "rising",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "kinds": [
+        "harness",
+        "personal_agent"
+      ],
+      "trend": "rising",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "kinds": [
+        "harness"
+      ],
+      "trend": "declining",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "kinds": [
+        "harness"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "kinds": [
+        "harness"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "t3-code",
+      "name": "T3 Code",
+      "kinds": [
+        "harness"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "windsurf",
+      "name": "Windsurf",
+      "kinds": [
+        "harness"
+      ],
+      "trend": "declining",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "github-copilot",
+      "name": "GitHub Copilot",
+      "kinds": [
+        "harness"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "kinds": [
+        "harness"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "pi",
+      "name": "pi",
+      "kinds": [
+        "harness"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes",
+      "kinds": [
+        "harness",
+        "personal_agent"
+      ],
+      "trend": "rising",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "grok-bot",
+      "name": "Grok Bot",
+      "kinds": [
+        "personal_agent"
+      ],
+      "trend": "rising",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "kinds": [
+        "personal_agent"
+      ],
+      "trend": "rising",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "dot",
+      "name": "dot",
+      "kinds": [
+        "personal_agent"
+      ],
+      "trend": "rising",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "manus",
+      "name": "Manus",
+      "kinds": [
+        "personal_agent"
+      ],
+      "trend": "rising",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "hark",
+      "name": "Hark",
+      "kinds": [
+        "personal_agent"
+      ],
+      "trend": "rising",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "mac-mini",
+      "name": "Mac mini",
+      "kinds": [
+        "device"
+      ],
+      "trend": "rising",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "mac-studio",
+      "name": "Mac Studio",
+      "kinds": [
+        "device"
+      ],
+      "trend": "rising",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "macbook",
+      "name": "MacBook",
+      "kinds": [
+        "device"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "vps",
+      "name": "VPS (Hetzner etc.)",
+      "kinds": [
+        "device"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false,
+      "aliases": [
+        "Hetzner",
+        "DigitalOcean",
+        "Linode"
+      ]
+    },
+    {
+      "id": "wispr-flow",
+      "name": "Wispr Flow",
+      "kinds": [
+        "dictation"
+      ],
+      "trend": "rising",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "superwhisper",
+      "name": "Superwhisper",
+      "kinds": [
+        "dictation"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "chatgpt-voice",
+      "name": "ChatGPT Voice",
+      "kinds": [
+        "dictation"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "apple-dictation",
+      "name": "Apple Dictation",
+      "kinds": [
+        "dictation"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "kinds": [
+        "memory_tool"
+      ],
+      "trend": "rising",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "kinds": [
+        "memory_tool"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "notebooklm",
+      "name": "NotebookLM",
+      "kinds": [
+        "memory_tool"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "claude-mem",
+      "name": "claude-mem",
+      "kinds": [
+        "memory_tool"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "mem0",
+      "name": "mem0",
+      "kinds": [
+        "memory_tool"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "honcho",
+      "name": "Honcho",
+      "kinds": [
+        "memory_tool"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "granola",
+      "name": "Granola",
+      "kinds": [
+        "memory_tool"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    }
+  ]
+}

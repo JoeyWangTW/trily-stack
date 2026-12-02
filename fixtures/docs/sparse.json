@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "stack": {
+    "id": "stk_fx_sparse",
+    "slug": "fx-sparse",
+    "owner": {
+      "type": "anon",
+      "display_name": "Lee"
+    },
+    "title": "Lee's AI stack",
+    "listed": false,
+    "unofficial": false,
+    "default_variant": "layers",
+    "default_tone": "taste",
+    "owner_x_user_id": null,
+    "claimed_at": null
+  },
+  "snapshots": [
+    {
+      "id": "snp_1",
+      "as_of": "2026-11-20",
+      "is_current": true,
+      "source_kind": "user",
+      "entries": [
+        {
+          "slot": "coding_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "harness": [
+                  {
+                    "tool": "cursor"
+                  }
+                ],
+                "client": {
+                  "enum": "ide"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

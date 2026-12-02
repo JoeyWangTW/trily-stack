@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "people": [
+    {
+      "id": "per_karpathy",
+      "slug": "karpathy",
+      "display_name": "Andrej Karpathy",
+      "handle": "karpathy",
+      "x_user_id": null,
+      "avatar_url": null,
+      "bio_note": "AI researcher and educator.",
+      "stack_id": "stk_karpathy"
+    }
+  ]
+}

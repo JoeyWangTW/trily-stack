@@ -1,0 +1,44 @@
+{
+  "slug": "fx-sparse",
+  "title": "Lee's AI stack",
+  "owner": {
+    "kind": "anon",
+    "display_name": "Lee",
+    "unofficial": false
+  },
+  "as_of": "2026-11-20",
+  "slots": [
+    {
+      "key": "coding_agent",
+      "label": "Coding agent",
+      "order": 1,
+      "rigs": [
+        {
+          "role": "primary",
+          "parts": [
+            {
+              "facet": "harness",
+              "label": "Cursor",
+              "tool": {
+                "id": "cursor",
+                "name": "Cursor",
+                "logo_url": null,
+                "kind": "harness",
+                "trend": "declining"
+              }
+            },
+            {
+              "facet": "client",
+              "label": "IDE"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "filled_slots": 1,
+    "tool_count": 1
+  },
+  "rev": "0d99f3684f7c2cfe"
+}

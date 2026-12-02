@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "slots": [
+    {
+      "key": "coding_agent",
+      "label": "Coding agent",
+      "order": 1,
+      "description": "The model + harness + client combos you code with.",
+      "max_rigs": 3,
+      "roles": ["primary", "secondary", "specific_tasks"],
+      "facets": [
+        { "key": "model", "label": "Model", "type": "tool_multi", "tool_kinds": ["model"], "max": 2, "version_free_text": true, "allow_custom": true, "placeholder": "e.g. 5.5" },
+        { "key": "harness", "label": "Harness", "type": "tool_multi", "tool_kinds": ["harness"], "max": 2, "allow_custom": true },
+        {
+          "key": "client", "label": "Client", "type": "enum_single",
+          "options": [
+            { "value": "desktop_app", "label": "Desktop app" },
+            { "value": "cli", "label": "CLI" },
+            { "value": "ide", "label": "IDE" },
+            { "value": "web", "label": "Web" },
+            { "value": "mobile", "label": "Mobile" },
+            { "value": "remote_ssh", "label": "Remote / SSH" }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "personal_agent",
+      "label": "Personal agent",
+      "order": 2,
+      "description": "The always-on agent that does things for you.",
+      "max_rigs": 2,
+      "roles": ["primary", "secondary"],
+      "facets": [
+        { "key": "agent", "label": "Agent", "type": "tool_single", "required": true, "tool_kinds": ["personal_agent"], "max": 1, "allow_custom": true, "placeholder": "e.g. Codex as personal agent" },
+        {
+          "key": "runs_on", "label": "Runs on", "type": "enum_single",
+          "options": [
+            { "value": "cloud_hosted", "label": "Cloud hosted" },
+            { "value": "local_machine", "label": "Local machine" },
+            { "value": "own_vps", "label": "Own VPS" },
+            { "value": "hybrid", "label": "Hybrid" }
+          ]
+        },
+        { "key": "device", "label": "Device", "type": "tool_single", "tool_kinds": ["device"], "max": 1, "allow_custom": true, "show_when": { "facet": "runs_on", "in": ["local_machine", "own_vps"] } },
+        { "key": "model", "label": "Model", "type": "tool_single", "tool_kinds": ["model"], "max": 1, "version_free_text": true, "allow_custom": true }
+      ]
+    },
+    {
+      "key": "dictation",
+      "label": "Dictation",
+      "order": 3,
+      "description": "How you talk to your computer.",
+      "max_rigs": 1,
+      "roles": ["primary"],
+      "facets": [
+        { "key": "tool", "label": "Tool", "type": "tool_single", "required": true, "tool_kinds": ["dictation"], "max": 1, "allow_custom": true },
+        {
+          "key": "mode", "label": "Mode", "type": "enum_single",
+          "options": [
+            { "value": "dictation", "label": "Dictation" },
+            { "value": "voice_chat", "label": "Voice chat" }
+          ]
+        },
+        { "key": "input_device", "label": "Input device", "type": "text", "placeholder": "e.g. AirPods" }
+      ]
+    },
+    {
+      "key": "memory",
+      "label": "Memory",
+      "order": 4,
+      "description": "How your agents remember things.",
+      "max_rigs": 1,
+      "roles": ["primary"],
+      "facets": [
+        {
+          "key": "methods", "label": "Methods", "type": "enum_multi", "required": true,
+          "options": [
+            { "value": "built_in_memory", "label": "Built-in memory" },
+            { "value": "instruction_files", "label": "Instruction files", "hint": "CLAUDE.md / AGENTS.md" },
+            { "value": "notes_vault", "label": "Notes vault" },
+            { "value": "mcp_memory_service", "label": "MCP memory service" },
+            { "value": "self_built_wiki", "label": "Self-built wiki" },
+            { "value": "none", "label": "None" }
+          ]
+        },
+        { "key": "tools", "label": "Tools", "type": "tool_multi", "tool_kinds": ["memory_tool"], "max": 5, "allow_custom": true },
+        {
+          "key": "shared_across_agents", "label": "Shared across agents", "type": "enum_single",
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" },
+            { "value": "partly", "label": "Partly" }
+          ]
+        }
+      ]
+    }
+  ]
+}

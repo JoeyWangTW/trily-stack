@@ -1,0 +1,396 @@
+{
+  "slug": "fx-full",
+  "title": "Priya's full-send AI stack",
+  "owner": {
+    "kind": "anon",
+    "display_name": "Priya Raman",
+    "unofficial": false,
+    "handle": "priya"
+  },
+  "as_of": "2026-11-20",
+  "slots": [
+    {
+      "key": "coding_agent",
+      "label": "Coding agent",
+      "order": 1,
+      "rigs": [
+        {
+          "role": "primary",
+          "parts": [
+            {
+              "facet": "model",
+              "label": "Claude Opus 5.5",
+              "tool": {
+                "id": "claude-opus",
+                "name": "Claude Opus",
+                "logo_url": null,
+                "kind": "model",
+                "trend": "rising"
+              }
+            },
+            {
+              "facet": "model",
+              "label": "GPT 5.5",
+              "tool": {
+                "id": "gpt",
+                "name": "GPT",
+                "logo_url": null,
+                "kind": "model",
+                "trend": "rising"
+              }
+            },
+            {
+              "facet": "harness",
+              "label": "Claude Code",
+              "tool": {
+                "id": "claude-code",
+                "name": "Claude Code",
+                "logo_url": null,
+                "kind": "harness",
+                "trend": "rising"
+              }
+            },
+            {
+              "facet": "harness",
+              "label": "Codex",
+              "tool": {
+                "id": "codex",
+                "name": "Codex",
+                "logo_url": null,
+                "kind": "harness",
+                "trend": "rising"
+              }
+            },
+            {
+              "facet": "client",
+              "label": "Desktop app"
+            }
+          ],
+          "weight_pct": 60,
+          "cost_monthly_usd": 200
+        },
+        {
+          "role": "secondary",
+          "parts": [
+            {
+              "facet": "model",
+              "label": "Gemini 3 Pro",
+              "tool": {
+                "id": "gemini",
+                "name": "Gemini",
+                "logo_url": null,
+                "kind": "model",
+                "trend": "steady"
+              }
+            },
+            {
+              "facet": "model",
+              "label": "Kimi K2",
+              "tool": {
+                "id": "kimi",
+                "name": "Kimi",
+                "logo_url": null,
+                "kind": "model",
+                "trend": "rising"
+              }
+            },
+            {
+              "facet": "harness",
+              "label": "Cursor",
+              "tool": {
+                "id": "cursor",
+                "name": "Cursor",
+                "logo_url": null,
+                "kind": "harness",
+                "trend": "declining"
+              }
+            },
+            {
+              "facet": "harness",
+              "label": "OpenCode",
+              "tool": {
+                "id": "opencode",
+                "name": "OpenCode",
+                "logo_url": null,
+                "kind": "harness",
+                "trend": "steady"
+              }
+            },
+            {
+              "facet": "client",
+              "label": "IDE"
+            }
+          ],
+          "weight_pct": 30,
+          "cost_monthly_usd": 40
+        },
+        {
+          "role": "specific_tasks",
+          "parts": [
+            {
+              "facet": "model",
+              "label": "DeepSeek V4",
+              "tool": {
+                "id": "deepseek",
+                "name": "DeepSeek",
+                "logo_url": null,
+                "kind": "model",
+                "trend": "steady"
+              }
+            },
+            {
+              "facet": "model",
+              "label": "GLM 5",
+              "tool": {
+                "id": "glm",
+                "name": "GLM",
+                "logo_url": null,
+                "kind": "model",
+                "trend": "rising"
+              }
+            },
+            {
+              "facet": "harness",
+              "label": "pi",
+              "tool": {
+                "id": "pi",
+                "name": "pi",
+                "logo_url": null,
+                "kind": "harness",
+                "trend": "steady"
+              }
+            },
+            {
+              "facet": "harness",
+              "label": "T3 Code",
+              "tool": {
+                "id": "t3-code",
+                "name": "T3 Code",
+                "logo_url": null,
+                "kind": "harness",
+                "trend": "steady"
+              }
+            },
+            {
+              "facet": "client",
+              "label": "Remote / SSH"
+            }
+          ],
+          "weight_pct": 10,
+          "cost_monthly_usd": 10
+        }
+      ]
+    },
+    {
+      "key": "personal_agent",
+      "label": "Personal agent",
+      "order": 2,
+      "rigs": [
+        {
+          "role": "primary",
+          "parts": [
+            {
+              "facet": "agent",
+              "label": "Hermes",
+              "tool": {
+                "id": "hermes",
+                "name": "Hermes",
+                "logo_url": null,
+                "kind": "harness",
+                "trend": "rising"
+              }
+            },
+            {
+              "facet": "runs_on",
+              "label": "Own VPS"
+            },
+            {
+              "facet": "device",
+              "label": "VPS (Hetzner etc.)",
+              "tool": {
+                "id": "vps",
+                "name": "VPS (Hetzner etc.)",
+                "logo_url": null,
+                "kind": "device",
+                "trend": "steady"
+              }
+            },
+            {
+              "facet": "model",
+              "label": "Claude Sonnet 5",
+              "tool": {
+                "id": "claude-sonnet",
+                "name": "Claude Sonnet",
+                "logo_url": null,
+                "kind": "model",
+                "trend": "steady"
+              }
+            }
+          ],
+          "cost_monthly_usd": 25
+        },
+        {
+          "role": "secondary",
+          "parts": [
+            {
+              "facet": "agent",
+              "label": "Grok Bot",
+              "tool": {
+                "id": "grok-bot",
+                "name": "Grok Bot",
+                "logo_url": null,
+                "kind": "personal_agent",
+                "trend": "rising"
+              }
+            },
+            {
+              "facet": "runs_on",
+              "label": "Cloud hosted"
+            },
+            {
+              "facet": "model",
+              "label": "Grok 5",
+              "tool": {
+                "id": "grok",
+                "name": "Grok",
+                "logo_url": null,
+                "kind": "model",
+                "trend": "steady"
+              }
+            }
+          ],
+          "cost_monthly_usd": 30
+        }
+      ]
+    },
+    {
+      "key": "dictation",
+      "label": "Dictation",
+      "order": 3,
+      "rigs": [
+        {
+          "role": "primary",
+          "parts": [
+            {
+              "facet": "tool",
+              "label": "Wispr Flow",
+              "tool": {
+                "id": "wispr-flow",
+                "name": "Wispr Flow",
+                "logo_url": null,
+                "kind": "dictation",
+                "trend": "rising"
+              }
+            },
+            {
+              "facet": "mode",
+              "label": "Voice chat"
+            },
+            {
+              "facet": "input_device",
+              "label": "AirPods Pro"
+            }
+          ],
+          "cost_monthly_usd": 15
+        }
+      ]
+    },
+    {
+      "key": "memory",
+      "label": "Memory",
+      "order": 4,
+      "rigs": [
+        {
+          "role": "primary",
+          "parts": [
+            {
+              "facet": "methods",
+              "label": "Built-in memory"
+            },
+            {
+              "facet": "methods",
+              "label": "Instruction files"
+            },
+            {
+              "facet": "methods",
+              "label": "Notes vault"
+            },
+            {
+              "facet": "methods",
+              "label": "MCP memory service"
+            },
+            {
+              "facet": "methods",
+              "label": "Self-built wiki"
+            },
+            {
+              "facet": "tools",
+              "label": "Obsidian",
+              "tool": {
+                "id": "obsidian",
+                "name": "Obsidian",
+                "logo_url": null,
+                "kind": "memory_tool",
+                "trend": "rising"
+              }
+            },
+            {
+              "facet": "tools",
+              "label": "Notion",
+              "tool": {
+                "id": "notion",
+                "name": "Notion",
+                "logo_url": null,
+                "kind": "memory_tool",
+                "trend": "steady"
+              }
+            },
+            {
+              "facet": "tools",
+              "label": "NotebookLM",
+              "tool": {
+                "id": "notebooklm",
+                "name": "NotebookLM",
+                "logo_url": null,
+                "kind": "memory_tool",
+                "trend": "steady"
+              }
+            },
+            {
+              "facet": "tools",
+              "label": "claude-mem",
+              "tool": {
+                "id": "claude-mem",
+                "name": "claude-mem",
+                "logo_url": null,
+                "kind": "memory_tool",
+                "trend": "steady"
+              }
+            },
+            {
+              "facet": "tools",
+              "label": "mem0",
+              "tool": {
+                "id": "mem0",
+                "name": "mem0",
+                "logo_url": null,
+                "kind": "memory_tool",
+                "trend": "steady"
+              }
+            },
+            {
+              "facet": "shared_across_agents",
+              "label": "Partly"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "filled_slots": 4,
+    "tool_count": 23,
+    "cost_monthly_usd": 320
+  },
+  "rev": "9fad7b8b6509749f"
+}

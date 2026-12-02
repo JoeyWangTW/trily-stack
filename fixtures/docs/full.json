@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0",
+  "stack": {
+    "id": "stk_fx_full",
+    "slug": "fx-full",
+    "owner": {
+      "type": "anon",
+      "display_name": "Priya Raman",
+      "handle": "priya"
+    },
+    "title": "Priya's full-send AI stack",
+    "listed": false,
+    "unofficial": false,
+    "default_variant": "layers",
+    "default_tone": "taste",
+    "owner_x_user_id": null,
+    "claimed_at": null
+  },
+  "snapshots": [
+    {
+      "id": "snp_1",
+      "as_of": "2026-11-20",
+      "is_current": true,
+      "source_kind": "user",
+      "entries": [
+        {
+          "slot": "coding_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "model": [
+                  {
+                    "tool": "claude-opus",
+                    "version": "5.5"
+                  },
+                  {
+                    "tool": "gpt",
+                    "version": "5.5"
+                  }
+                ],
+                "harness": [
+                  {
+                    "tool": "claude-code"
+                  },
+                  {
+                    "tool": "codex"
+                  }
+                ],
+                "client": {
+                  "enum": "desktop_app"
+                }
+              },
+              "weight_pct": 60,
+              "cost_monthly_usd": 200,
+              "note": "Opus plans, GPT reviews"
+            },
+            {
+              "role": "secondary",
+              "facets": {
+                "model": [
+                  {
+                    "tool": "gemini",
+                    "version": "3 Pro"
+                  },
+                  {
+                    "tool": "kimi",
+                    "version": "K2"
+                  }
+                ],
+                "harness": [
+                  {
+                    "tool": "cursor"
+                  },
+                  {
+                    "tool": "opencode"
+                  }
+                ],
+                "client": {
+                  "enum": "ide"
+                }
+              },
+              "weight_pct": 30,
+              "cost_monthly_usd": 40
+            },
+            {
+              "role": "specific_tasks",
+              "facets": {
+                "model": [
+                  {
+                    "tool": "deepseek",
+                    "version": "V4"
+                  },
+                  {
+                    "tool": "glm",
+                    "version": "5"
+                  }
+                ],
+                "harness": [
+                  {
+                    "tool": "pi"
+                  },
+                  {
+                    "tool": "t3-code"
+                  }
+                ],
+                "client": {
+                  "enum": "remote_ssh"
+                }
+              },
+              "weight_pct": 10,
+              "cost_monthly_usd": 10
+            }
+          ]
+        },
+        {
+          "slot": "personal_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "agent": [
+                  {
+                    "tool": "hermes"
+                  }
+                ],
+                "runs_on": {
+                  "enum": "own_vps"
+                },
+                "device": [
+                  {
+                    "tool": "vps"
+                  }
+                ],
+                "model": [
+                  {
+                    "tool": "claude-sonnet",
+                    "version": "5"
+                  }
+                ]
+              },
+              "cost_monthly_usd": 25
+            },
+            {
+              "role": "secondary",
+              "facets": {
+                "agent": [
+                  {
+                    "tool": "grok-bot"
+                  }
+                ],
+                "runs_on": {
+                  "enum": "cloud_hosted"
+                },
+                "model": [
+                  {
+                    "tool": "grok",
+                    "version": "5"
+                  }
+                ]
+              },
+              "cost_monthly_usd": 30
+            }
+          ]
+        },
+        {
+          "slot": "dictation",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "tool": [
+                  {
+                    "tool": "wispr-flow"
+                  }
+                ],
+                "mode": {
+                  "enum": "voice_chat"
+                },
+                "input_device": {
+                  "text": "AirPods Pro"
+                }
+              },
+              "cost_monthly_usd": 15
+            }
+          ]
+        },
+        {
+          "slot": "memory",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "methods": {
+                  "enums": [
+                    "built_in_memory",
+                    "instruction_files",
+                    "notes_vault",
+                    "mcp_memory_service",
+                    "self_built_wiki"
+                  ]
+                },
+                "tools": [
+                  {
+                    "tool": "obsidian"
+                  },
+                  {
+                    "tool": "notion"
+                  },
+                  {
+                    "tool": "notebooklm"
+                  },
+                  {
+                    "tool": "claude-mem"
+                  },
+                  {
+                    "tool": "mem0"
+                  }
+                ],
+                "shared_across_agents": {
+                  "enum": "partly"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

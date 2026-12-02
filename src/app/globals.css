@@ -1,0 +1,11 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #111; background: #fafaf7; }
+a { color: inherit; }
+main { max-width: 1320px; margin: 0 auto; padding: 32px 20px 80px; }
+.btn { display: inline-block; padding: 10px 18px; border-radius: 999px; background: #111; color: #fff; text-decoration: none; border: 0; cursor: pointer; font-size: 15px; }
+.btn.secondary { background: transparent; color: #111; border: 1px solid #ccc; }
+.btn.small { padding: 5px 12px; font-size: 13px; }
+.btn[aria-pressed="true"] { background: #5b5bd6; color: #fff; border-color: #5b5bd6; }
+.muted { color: #666; }
+.site-footer { text-align: center; padding: 24px; color: #888; font-size: 13px; }

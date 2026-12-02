@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "stack": {
+    "id": "stk_fx_no_logos",
+    "slug": "fx-no-logos",
+    "owner": {
+      "type": "anon"
+    },
+    "title": "Unknown tools only",
+    "listed": false,
+    "unofficial": false,
+    "default_variant": "layers",
+    "default_tone": "taste",
+    "owner_x_user_id": null,
+    "claimed_at": null
+  },
+  "snapshots": [
+    {
+      "id": "snp_1",
+      "as_of": "2026-11-20",
+      "is_current": true,
+      "source_kind": "user",
+      "entries": [
+        {
+          "slot": "coding_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "model": [
+                  {
+                    "custom_name": "Zeta",
+                    "version": "1.0"
+                  }
+                ],
+                "harness": [
+                  {
+                    "custom_name": "Quillshell"
+                  }
+                ],
+                "client": {
+                  "enum": "web"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "slot": "personal_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "agent": [
+                  {
+                    "custom_name": "Butlerbot"
+                  }
+                ],
+                "runs_on": {
+                  "enum": "hybrid"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "slot": "dictation",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "tool": [
+                  {
+                    "custom_name": "Murmur"
+                  }
+                ],
+                "mode": {
+                  "enum": "dictation"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "slot": "memory",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "methods": {
+                  "enums": [
+                    "notes_vault"
+                  ]
+                },
+                "tools": [
+                  {
+                    "custom_name": "Inkwell"
+                  },
+                  {
+                    "custom_name": "Atticus"
+                  }
+                ],
+                "shared_across_agents": {
+                  "enum": "no"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "stack": {
+    "id": "stk_fx_long_names",
+    "slug": "fx-long-names",
+    "owner": {
+      "type": "anon",
+      "display_name": "Maximilian Alexander von Hohenzollern-Sigmaringen",
+      "handle": "maximilian_alexander_vh"
+    },
+    "title": "Maximilian Alexander von Hohenzollern-Sigmaringen's extremely thorough and ever-growing AI stack",
+    "listed": false,
+    "unofficial": false,
+    "default_variant": "layers",
+    "default_tone": "taste",
+    "owner_x_user_id": null,
+    "claimed_at": null
+  },
+  "snapshots": [
+    {
+      "id": "snp_1",
+      "as_of": "2026-11-20",
+      "is_current": true,
+      "source_kind": "user",
+      "entries": [
+        {
+          "slot": "coding_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "model": [
+                  {
+                    "custom_name": "Experimental Frontier Reasoning Model",
+                    "version": "2026-11-preview"
+                  }
+                ],
+                "harness": [
+                  {
+                    "custom_name": "Internal Monorepo Refactoring Orchestrator"
+                  }
+                ],
+                "client": {
+                  "enum": "remote_ssh"
+                }
+              }
+            },
+            {
+              "role": "secondary",
+              "facets": {
+                "model": [
+                  {
+                    "tool": "claude-sonnet",
+                    "version": "5 extended thinking"
+                  }
+                ],
+                "harness": [
+                  {
+                    "tool": "github-copilot"
+                  }
+                ],
+                "client": {
+                  "enum": "ide"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "slot": "personal_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "agent": [
+                  {
+                    "custom_name": "Self-hosted Household Logistics Assistant"
+                  }
+                ],
+                "runs_on": {
+                  "enum": "local_machine"
+                },
+                "device": [
+                  {
+                    "custom_name": "Custom Liquid-Cooled Workstation"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "slot": "memory",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "methods": {
+                  "enums": [
+                    "self_built_wiki",
+                    "instruction_files"
+                  ]
+                },
+                "tools": [
+                  {
+                    "custom_name": "Personal Knowledge Graph Synchronization Daemon"
+                  }
+                ],
+                "shared_across_agents": {
+                  "enum": "yes"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

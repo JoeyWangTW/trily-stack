@@ -1,0 +1,121 @@
+{
+  "slug": "fx-short",
+  "title": "Sam's AI stack",
+  "owner": {
+    "kind": "anon",
+    "display_name": "Sam",
+    "unofficial": false,
+    "handle": "samcodes"
+  },
+  "as_of": "2026-11-20",
+  "slots": [
+    {
+      "key": "coding_agent",
+      "label": "Coding agent",
+      "order": 1,
+      "rigs": [
+        {
+          "role": "primary",
+          "parts": [
+            {
+              "facet": "model",
+              "label": "Claude Opus 5.5",
+              "tool": {
+                "id": "claude-opus",
+                "name": "Claude Opus",
+                "logo_url": null,
+                "kind": "model",
+                "trend": "rising"
+              }
+            },
+            {
+              "facet": "harness",
+              "label": "Claude Code",
+              "tool": {
+                "id": "claude-code",
+                "name": "Claude Code",
+                "logo_url": null,
+                "kind": "harness",
+                "trend": "rising"
+              }
+            },
+            {
+              "facet": "client",
+              "label": "CLI"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "personal_agent",
+      "label": "Personal agent",
+      "order": 2,
+      "rigs": [
+        {
+          "role": "primary",
+          "parts": [
+            {
+              "facet": "agent",
+              "label": "OpenClaw",
+              "tool": {
+                "id": "openclaw",
+                "name": "OpenClaw",
+                "logo_url": null,
+                "kind": "personal_agent",
+                "trend": "rising"
+              }
+            },
+            {
+              "facet": "runs_on",
+              "label": "Local machine"
+            },
+            {
+              "facet": "device",
+              "label": "Mac mini",
+              "tool": {
+                "id": "mac-mini",
+                "name": "Mac mini",
+                "logo_url": null,
+                "kind": "device",
+                "trend": "rising"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dictation",
+      "label": "Dictation",
+      "order": 3,
+      "rigs": [
+        {
+          "role": "primary",
+          "parts": [
+            {
+              "facet": "tool",
+              "label": "Wispr Flow",
+              "tool": {
+                "id": "wispr-flow",
+                "name": "Wispr Flow",
+                "logo_url": null,
+                "kind": "dictation",
+                "trend": "rising"
+              }
+            },
+            {
+              "facet": "mode",
+              "label": "Dictation"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "filled_slots": 3,
+    "tool_count": 5
+  },
+  "rev": "d2e00e1269a96c17"
+}

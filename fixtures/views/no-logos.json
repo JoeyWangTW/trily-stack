@@ -1,0 +1,151 @@
+{
+  "slug": "fx-no-logos",
+  "title": "Unknown tools only",
+  "owner": {
+    "kind": "anon",
+    "display_name": "Anonymous",
+    "unofficial": false
+  },
+  "as_of": "2026-11-20",
+  "slots": [
+    {
+      "key": "coding_agent",
+      "label": "Coding agent",
+      "order": 1,
+      "rigs": [
+        {
+          "role": "primary",
+          "parts": [
+            {
+              "facet": "model",
+              "label": "Zeta 1.0",
+              "tool": {
+                "id": "custom:zeta",
+                "name": "Zeta",
+                "logo_url": null,
+                "kind": "model",
+                "trend": null
+              }
+            },
+            {
+              "facet": "harness",
+              "label": "Quillshell",
+              "tool": {
+                "id": "custom:quillshell",
+                "name": "Quillshell",
+                "logo_url": null,
+                "kind": "harness",
+                "trend": null
+              }
+            },
+            {
+              "facet": "client",
+              "label": "Web"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "personal_agent",
+      "label": "Personal agent",
+      "order": 2,
+      "rigs": [
+        {
+          "role": "primary",
+          "parts": [
+            {
+              "facet": "agent",
+              "label": "Butlerbot",
+              "tool": {
+                "id": "custom:butlerbot",
+                "name": "Butlerbot",
+                "logo_url": null,
+                "kind": "personal_agent",
+                "trend": null
+              }
+            },
+            {
+              "facet": "runs_on",
+              "label": "Hybrid"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dictation",
+      "label": "Dictation",
+      "order": 3,
+      "rigs": [
+        {
+          "role": "primary",
+          "parts": [
+            {
+              "facet": "tool",
+              "label": "Murmur",
+              "tool": {
+                "id": "custom:murmur",
+                "name": "Murmur",
+                "logo_url": null,
+                "kind": "dictation",
+                "trend": null
+              }
+            },
+            {
+              "facet": "mode",
+              "label": "Dictation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "memory",
+      "label": "Memory",
+      "order": 4,
+      "rigs": [
+        {
+          "role": "primary",
+          "parts": [
+            {
+              "facet": "methods",
+              "label": "Notes vault"
+            },
+            {
+              "facet": "tools",
+              "label": "Inkwell",
+              "tool": {
+                "id": "custom:inkwell",
+                "name": "Inkwell",
+                "logo_url": null,
+                "kind": "memory_tool",
+                "trend": null
+              }
+            },
+            {
+              "facet": "tools",
+              "label": "Atticus",
+              "tool": {
+                "id": "custom:atticus",
+                "name": "Atticus",
+                "logo_url": null,
+                "kind": "memory_tool",
+                "trend": null
+              }
+            },
+            {
+              "facet": "shared_across_agents",
+              "label": "No"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "filled_slots": 4,
+    "tool_count": 6
+  },
+  "rev": "552a386550a9f425"
+}

@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "stack": {
+    "id": "stk_karpathy",
+    "slug": "karpathy",
+    "owner": { "type": "person", "person_id": "per_karpathy" },
+    "title": "Andrej Karpathy's AI stack",
+    "listed": true,
+    "unofficial": true,
+    "default_variant": "layers",
+    "default_tone": "taste",
+    "owner_x_user_id": null,
+    "claimed_at": null
+  },
+  "snapshots": [
+    {
+      "id": "snp_karpathy_2025_08",
+      "as_of": "2025-08-24",
+      "is_current": false,
+      "source_kind": "curated",
+      "entries": [
+        {
+          "slot": "coding_agent",
+          "rigs": [
+            { "role": "primary", "facets": { "harness": [{ "tool": "cursor" }], "client": { "enum": "ide" } } },
+            { "role": "secondary", "facets": { "harness": [{ "tool": "claude-code" }, { "tool": "codex" }], "client": { "enum": "cli" } } },
+            { "role": "specific_tasks", "facets": { "model": [{ "tool": "gpt", "version": "5 Pro" }] } }
+          ],
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "1959703967694545296",
+              "url": "https://x.com/karpathy/status/1959703967694545296",
+              "posted_on": "2025-08-24",
+              "stance": "first_person",
+              "note": "His own LLM coding setup: tab completion first, agents for bigger features"
+            }
+          ]
+        },
+        {
+          "slot": "dictation",
+          "rigs": [{ "role": "primary", "facets": { "tool": [{ "tool": "superwhisper" }] } }],
+          "confidence": "medium",
+          "carried_forward": true,
+          "last_confirmed": "2025-02-02",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "1886192184808149383",
+              "url": "https://x.com/karpathy/status/1886192184808149383",
+              "posted_on": "2025-02-02",
+              "stance": "first_person",
+              "note": "Mentions talking to his tools via Superwhisper"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snp_karpathy_2026_11",
+      "as_of": "2026-11-01",
+      "is_current": true,
+      "source_kind": "curated",
+      "entries": [
+        {
+          "slot": "coding_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "weight_pct": null,
+              "facets": {
+                "model": [{ "tool": "claude-opus", "version": "5.5", "detail": "Medium effort" }],
+                "harness": [{ "tool": "claude-code" }],
+                "client": { "enum": "desktop_app" }
+              }
+            }
+          ],
+          "confidence": "high",
+          "note": "Default combo while building a weekend side project",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "2116957135661945283",
+              "url": "https://x.com/karpathy/status/2116957135661945283",
+              "posted_on": "2026-11-01",
+              "stance": "first_person",
+              "note": "Weekend side project, defaulting to Claude Code desktop + Opus"
+            }
+          ]
+        },
+        {
+          "slot": "dictation",
+          "rigs": [{ "role": "primary", "facets": { "tool": [{ "tool": "superwhisper" }] } }],
+          "confidence": "medium",
+          "carried_forward": true,
+          "last_confirmed": "2025-02-02",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "1886192184808149383",
+              "url": "https://x.com/karpathy/status/1886192184808149383",
+              "posted_on": "2025-02-02",
+              "stance": "first_person",
+              "note": "Mentions talking to his tools via Superwhisper"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

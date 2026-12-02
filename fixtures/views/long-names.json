@@ -1,0 +1,160 @@
+{
+  "slug": "fx-long-names",
+  "title": "Maximilian Alexander von Hohenzollern-Sigmaringen's extremely thorough and ever-growing AI stack",
+  "owner": {
+    "kind": "anon",
+    "display_name": "Maximilian Alexander von Hohenzollern-Sigmaringen",
+    "unofficial": false,
+    "handle": "maximilian_alexander_vh"
+  },
+  "as_of": "2026-11-20",
+  "slots": [
+    {
+      "key": "coding_agent",
+      "label": "Coding agent",
+      "order": 1,
+      "rigs": [
+        {
+          "role": "primary",
+          "parts": [
+            {
+              "facet": "model",
+              "label": "Experimental Frontier Reasoning Model 2026-11-preview",
+              "tool": {
+                "id": "custom:experimental-frontier-reasoning-model",
+                "name": "Experimental Frontier Reasoning Model",
+                "logo_url": null,
+                "kind": "model",
+                "trend": null
+              }
+            },
+            {
+              "facet": "harness",
+              "label": "Internal Monorepo Refactoring Orchestrator",
+              "tool": {
+                "id": "custom:internal-monorepo-refactoring-orchestrator",
+                "name": "Internal Monorepo Refactoring Orchestrator",
+                "logo_url": null,
+                "kind": "harness",
+                "trend": null
+              }
+            },
+            {
+              "facet": "client",
+              "label": "Remote / SSH"
+            }
+          ]
+        },
+        {
+          "role": "secondary",
+          "parts": [
+            {
+              "facet": "model",
+              "label": "Claude Sonnet 5 extended thinking",
+              "tool": {
+                "id": "claude-sonnet",
+                "name": "Claude Sonnet",
+                "logo_url": null,
+                "kind": "model",
+                "trend": "steady"
+              }
+            },
+            {
+              "facet": "harness",
+              "label": "GitHub Copilot",
+              "tool": {
+                "id": "github-copilot",
+                "name": "GitHub Copilot",
+                "logo_url": null,
+                "kind": "harness",
+                "trend": "steady"
+              }
+            },
+            {
+              "facet": "client",
+              "label": "IDE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "personal_agent",
+      "label": "Personal agent",
+      "order": 2,
+      "rigs": [
+        {
+          "role": "primary",
+          "parts": [
+            {
+              "facet": "agent",
+              "label": "Self-hosted Household Logistics Assistant",
+              "tool": {
+                "id": "custom:self-hosted-household-logistics-assistant",
+                "name": "Self-hosted Household Logistics Assistant",
+                "logo_url": null,
+                "kind": "personal_agent",
+                "trend": null
+              }
+            },
+            {
+              "facet": "runs_on",
+              "label": "Local machine"
+            },
+            {
+              "facet": "device",
+              "label": "Custom Liquid-Cooled Workstation",
+              "tool": {
+                "id": "custom:custom-liquid-cooled-workstation",
+                "name": "Custom Liquid-Cooled Workstation",
+                "logo_url": null,
+                "kind": "device",
+                "trend": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "memory",
+      "label": "Memory",
+      "order": 4,
+      "rigs": [
+        {
+          "role": "primary",
+          "parts": [
+            {
+              "facet": "methods",
+              "label": "Self-built wiki"
+            },
+            {
+              "facet": "methods",
+              "label": "Instruction files"
+            },
+            {
+              "facet": "tools",
+              "label": "Personal Knowledge Graph Synchronization Daemon",
+              "tool": {
+                "id": "custom:personal-knowledge-graph-synchronization-daemon",
+                "name": "Personal Knowledge Graph Synchronization Daemon",
+                "logo_url": null,
+                "kind": "memory_tool",
+                "trend": null
+              }
+            },
+            {
+              "facet": "shared_across_agents",
+              "label": "Yes"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "filled_slots": 3,
+    "tool_count": 7
+  },
+  "rev": "e4a120acdaafc13e"
+}
