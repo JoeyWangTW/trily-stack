@@ -23,8 +23,10 @@ export interface SeedInput {
 
 const usage = new Set<string>(USAGE_STANCES);
 
+/** Homepage identity: host without www plus path, so product pages on a shared lab/vendor domain (anthropic.com/claude/opus, apple.com/mac-mini) stay distinct. */
 function hostOf(url: string): string {
-  return new URL(url).hostname.replace(/^www\./, "").toLowerCase();
+  const u = new URL(url);
+  return `${u.hostname.replace(/^www\./, "").toLowerCase()}${u.pathname.replace(/\/+$/, "")}`;
 }
 
 export function checkTools(raw: unknown): Issue[] {

@@ -1,7 +1,7 @@
 // Kit / meme: a loud toy-shelf box. Absurd grades, safety warnings, candy-coloured plastic. Jokes are about the stack, never the person.
 import type { RendererProps, StackView } from "@/core/types";
 import { brand } from "@/config/brand";
-import { PoweredBy, frameStyle } from "../shared";
+import { PoweredBy, frameStyle, itemCount } from "../shared";
 import { allocate, buildRunners, charsFor, countKind, fitParts, gradeIndex, truncate, verDate, type KitPart, type KitRunner } from "./model";
 import { Runner, fitStack, frameOverhead, tabWidth, type KitTheme } from "./parts";
 
@@ -53,9 +53,14 @@ export function warnings(view: StackView, runners: KitRunner[]): string[] {
   if (runners.some((r) => r.key === "memory")) out.push("Memory module remembers everything except why.");
   if (runners.some((r) => r.key === "personal_agent")) out.push("Personal agent runs 24/7. Operator does not.");
   if (runners.some((r) => r.key === "dictation")) out.push("Talks back. Mute button not included.");
-  if (view.stats.tool_count <= 2) out.push("Minimalist edition. The box is mostly air.");
+  if (itemCount(view) <= 2) out.push("Minimalist edition. The box is mostly air.");
   out.push("Instructions: just ask the agent.");
   return out;
+}
+
+/** Every numbered part on the runners, methods included (stats.tool_count leaves those out). */
+export function partCount(runners: KitRunner[]): number {
+  return runners.reduce((a, r) => a + r.parts.length, 0);
 }
 
 function possessive(view: StackView): string {
@@ -158,7 +163,7 @@ function MemePage({ view }: { view: StackView }) {
         <div style={{ display: "flex", marginLeft: 34, flexGrow: 1 }}>
           <BoxTitle view={view} width={600} />
         </div>
-        <Starburst size={170} top={`${view.stats.tool_count}`} bottom={view.stats.tool_count === 1 ? "PART! NO GLUE!" : "PARTS! NO GLUE!"} />
+        <Starburst size={170} top={`${partCount(runners)}`} bottom={partCount(runners) === 1 ? "PART! NO GLUE!" : "PARTS! NO GLUE!"} />
       </div>
       <div style={{ display: "flex", flexDirection: "column", padding: "26px 36px 6px" }}>
         {runners.map((r, i) => (
@@ -189,7 +194,7 @@ function MemeOg({ view }: { view: StackView }) {
         <div style={{ display: "flex", marginLeft: 28, flexGrow: 1 }}>
           <BoxTitle view={view} width={700} s={0.8} />
         </div>
-        <Starburst size={136} top={`${view.stats.tool_count}`} bottom={view.stats.tool_count === 1 ? "PART! NO GLUE!" : "PARTS! NO GLUE!"} />
+        <Starburst size={136} top={`${partCount(runners)}`} bottom={partCount(runners) === 1 ? "PART! NO GLUE!" : "PARTS! NO GLUE!"} />
       </div>
       <div style={{ display: "flex", flexDirection: "row", flexGrow: 1, padding: "18px 24px 0" }}>
         <div style={{ display: "flex", flexDirection: "column", width, justifyContent: "center" }}>

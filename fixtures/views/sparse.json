@@ -22,7 +22,7 @@
               "tool": {
                 "id": "cursor",
                 "name": "Cursor",
-                "logo_url": null,
+                "logo_url": "logos/cursor.png",
                 "kind": "harness",
                 "trend": "declining"
               }
@@ -40,5 +40,5 @@
     "filled_slots": 1,
     "tool_count": 1
   },
-  "rev": "0d99f3684f7c2cfe"
+  "rev": "48b387cbbc60ff21"
 }

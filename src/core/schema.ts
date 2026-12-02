@@ -28,7 +28,8 @@ export const ToolSchema = z.object({
   /** First kind is the primary kind (ToolView.kind). */
   kinds: z.array(ToolKindSchema).min(1),
   trend: TrendSchema,
-  logo_url: z.string().url().nullable(),
+  /** Absolute URL, or a same-origin path under public/ ("logos/<id>.png", see scripts/logos). */
+  logo_url: z.union([z.string().url(), z.string().regex(/^logos\/[a-z0-9-]+\.png$/)]).nullable(),
   homepage: z.string().url().nullable().optional(),
   aliases: z.array(z.string()).optional(),
   /** true once a human verified name/homepage. */

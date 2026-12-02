@@ -88,7 +88,7 @@ describe("layers model", () => {
   });
 
   it("meme stickers get more absurd as the stack grows", () => {
-    const small = memeStickers({ ...full, stats: { filled_slots: 1, tool_count: 2 } }, 3);
+    const small = memeStickers({ ...full, slots: full.slots.slice(0, 0), stats: { filled_slots: 1, tool_count: 2 } }, 3);
     const big = memeStickers(full, 3);
     expect(small).toEqual(["Tokens burned: some", "Room for more blocks: plenty"]);
     expect(big.filter((s) => s.startsWith("Tokens burned")).length).toBeLessThanOrEqual(1);

@@ -2,13 +2,14 @@
 import type { CSSProperties } from "react";
 import type { PartView, RendererProps, StackView } from "@/core/types";
 import { brand } from "@/config/brand";
-import { Col, PoweredBy, Row, ToolBadge, frameStyle } from "../shared";
+import { Col, ItemLogo, PoweredBy, Row, STALE_NOTE, STALE_STYLE, frameStyle, isStalePart } from "../shared";
 import {
   ROLE_MEME,
   clip,
   containsTools,
-  ingredients,
+  ingredientParts,
   isCompiled,
+  items,
   money,
   prettyDate,
   slotTools,
@@ -69,9 +70,50 @@ function Rule({ h = 2 }: { h?: number }) {
   return <div style={{ display: "flex", height: h, background: INK, flexShrink: 0 }} />;
 }
 
+/** Ingredients as little die-cut stickers: logo + shouty name, alternately tilted. Stale ones are faded with a dagger. */
+function IngredientStickers({ view, max = 18 }: { view: StackView; max?: number }) {
+  const parts = ingredientParts(view);
+  const shown = parts.slice(0, max);
+  const anyStale = shown.some(isStalePart);
+  return (
+    <Col style={{ marginTop: 16 }}>
+      <Row>
+        <T style={{ ...HEAVY, fontSize: 20, letterSpacing: 1 }}>INGREDIENTS</T>
+        <T style={{ fontSize: 15, fontWeight: 700, marginLeft: 10 }}>{parts.length ? "(in order of vibes)" : "(pure vibes)"}</T>
+      </Row>
+      <div style={{ display: "flex", flexDirection: "row", flexWrap: "wrap", marginTop: 8 }}>
+        {shown.map((p, i) => (
+          <Row
+            key={p.label}
+            style={{
+              background: "#fff",
+              border: `3px solid ${INK}`,
+              borderRadius: 10,
+              boxShadow: `3px 3px 0 ${INK}`,
+              padding: "4px 10px 4px 5px",
+              margin: "0 10px 10px 0",
+              transform: `rotate(${i % 3 === 0 ? -2 : i % 3 === 1 ? 1.5 : 0}deg)`,
+              ...(isStalePart(p) ? STALE_STYLE : {}),
+            }}
+          >
+            <ItemLogo part={p} size={22} radius={6} />
+            <T style={{ fontSize: 16, fontWeight: 900, marginLeft: 6, textTransform: "uppercase" }}>{`${clip(p.label, 22)}${isStalePart(p) ? "†" : ""}`}</T>
+          </Row>
+        ))}
+        {parts.length > shown.length ? (
+          <Row style={{ background: RED, color: "#fff", border: `3px solid ${INK}`, borderRadius: 10, padding: "4px 10px", margin: "0 10px 10px 0" }}>
+            <T style={{ ...HEAVY, fontSize: 16 }}>{`+${parts.length - shown.length} MORE`}</T>
+          </Row>
+        ) : null}
+      </div>
+      {anyStale ? <T style={{ fontSize: 14, fontWeight: 700 }}>{`† ${STALE_NOTE.toUpperCase()}`}</T> : null}
+    </Col>
+  );
+}
+
 function rigLine(parts: PartView[], max: number): string {
   // "Shared across agents: Yes" reads as noise in a one-liner.
-  const labels = parts.filter((p) => p.facet !== "shared_across_agents").map((p) => clip(p.label, 30));
+  const labels = parts.filter((p) => p.facet !== "shared_across_agents").map((p) => `${clip(p.label, 30)}${isStalePart(p) ? "†" : ""}`);
   const shown = labels.slice(0, max);
   return `${shown.join(" + ")}${labels.length > max ? ` +${labels.length - max}` : ""}`;
 }
@@ -166,8 +208,10 @@ function MemePage({ view }: { view: StackView }) {
             ))}
           </Col>
 
-          <div style={{ display: "flex", fontSize: 15, lineHeight: 1.4, marginTop: 16, textTransform: "uppercase", flexWrap: "wrap" }}>
-            {`Ingredients: ${ingredients(view) || "pure vibes"}. * Daily Vibes based on a 2,000-token diet. ${finePrintSource(view)}`}
+          <IngredientStickers view={view} />
+
+          <div style={{ display: "flex", fontSize: 15, lineHeight: 1.4, marginTop: 6, textTransform: "uppercase", flexWrap: "wrap" }}>
+            {`* Daily Vibes based on a 2,000-token diet. ${finePrintSource(view)}`}
           </div>
         </Col>
         <Sticker view={view} style={{ right: 60, top: 18 }} />
@@ -200,8 +244,8 @@ function MemeOg({ view }: { view: StackView }) {
           <T style={{ ...HEAVY, fontSize: 58, lineHeight: 1.05 }}>CONTAINS:</T>
           <Col style={{ marginTop: 14 }}>
             {contains.shown.map((p) => (
-              <Row key={p.label} style={{ marginTop: big ? 10 : 6 }}>
-                <ToolBadge tool={p.tool} name={p.label} size={big ? 46 : 38} radius={8} />
+              <Row key={p.label} style={{ marginTop: big ? 10 : 6, ...(isStalePart(p) ? STALE_STYLE : {}) }}>
+                <ItemLogo part={p} size={big ? 46 : 38} radius={8} />
                 <T style={{ ...HEAVY, fontSize: big ? 38 : 32, marginLeft: 14 }}>{clip(p.label, 20).toUpperCase()}</T>
               </Row>
             ))}
@@ -232,8 +276,8 @@ function MemeOg({ view }: { view: StackView }) {
           </Row>
           <Rule h={12} />
           <Row style={{ justifyContent: "space-between", alignItems: "flex-end", padding: "8px 0" }}>
-            <T style={{ ...HEAVY, fontSize: 30 }}>{cost != null ? "Burn rate" : "Tools"}</T>
-            <T style={{ ...HEAVY, fontSize: 34 }}>{cost != null ? `${money(cost)}/mo` : String(view.stats.tool_count)}</T>
+            <T style={{ ...HEAVY, fontSize: 30 }}>{cost != null ? "Burn rate" : items(view).noun.startsWith("tool") ? "Tools" : "Items"}</T>
+            <T style={{ ...HEAVY, fontSize: 34 }}>{cost != null ? `${money(cost)}/mo` : String(items(view).n)}</T>
           </Row>
           <Rule h={6} />
           <Row style={{ justifyContent: "space-between", padding: "6px 0" }}>
@@ -291,7 +335,7 @@ function MemeBanner({ view }: { view: StackView }) {
       >
         <Row style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
           <T style={{ ...HEAVY, fontSize: 48, lineHeight: 1, letterSpacing: -1 }}>AI FACTS</T>
-          <T style={{ fontSize: 18, fontWeight: 800, marginRight: 110 }}>{`Serving size: 1 builder · ${view.stats.tool_count} tools`}</T>
+          <T style={{ fontSize: 18, fontWeight: 800, marginRight: 110 }}>{`Serving size: 1 builder · ${items(view).n} ${items(view).noun}`}</T>
         </Row>
         <div style={{ display: "flex", height: 8 }} />
         <Rule h={10} />
@@ -303,8 +347,8 @@ function MemeBanner({ view }: { view: StackView }) {
               <Col key={s.key} style={{ flexGrow: 1, flexBasis: 0, minWidth: 0, marginLeft: i ? 12 : 0, border: `3px solid ${INK}`, padding: "8px 12px" }}>
                 <T style={{ ...HEAVY, fontSize: 17, textTransform: "uppercase" }}>{s.label}</T>
                 {shown.map((p) => (
-                  <Row key={p.label} style={{ marginTop: 8 }}>
-                    <ToolBadge tool={p.tool} name={p.label} size={26} radius={13} />
+                  <Row key={p.label} style={{ marginTop: 8, ...(isStalePart(p) ? STALE_STYLE : {}) }}>
+                    <ItemLogo part={p} size={26} radius={13} />
                     <T style={{ fontSize: 18, fontWeight: 700, marginLeft: 8 }}>{clip(p.label, slots.length >= 4 ? 14 : 22)}</T>
                   </Row>
                 ))}
@@ -313,9 +357,15 @@ function MemeBanner({ view }: { view: StackView }) {
             );
           })}
         </Row>
-        <T style={{ ...HEAVY, fontSize: 19, marginTop: 10 }}>
-          {clip(`CONTAINS: ${contains.shown.map((p) => p.label.toUpperCase()).join(", ")}.`, 70)}
-        </T>
+        <Row style={{ marginTop: 10, overflow: "hidden" }}>
+          <T style={{ ...HEAVY, fontSize: 19 }}>CONTAINS:</T>
+          {contains.shown.map((p) => (
+            <Row key={p.label} style={{ marginLeft: 12, flexShrink: 0, ...(isStalePart(p) ? STALE_STYLE : {}) }}>
+              <ItemLogo part={p} size={20} radius={10} />
+              <T style={{ ...HEAVY, fontSize: 19, marginLeft: 6 }}>{clip(p.label, 16).toUpperCase()}</T>
+            </Row>
+          ))}
+        </Row>
         <T style={{ fontSize: 15, marginTop: 4 }}>{clip(warn, 110)}</T>
       </Col>
       <Sticker view={view} size={118} style={{ right: 20, top: 6 }} />

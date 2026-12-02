@@ -23,7 +23,7 @@
               "tool": {
                 "id": "claude-opus",
                 "name": "Claude Opus",
-                "logo_url": null,
+                "logo_url": "logos/claude-opus.png",
                 "kind": "model",
                 "trend": "rising"
               }
@@ -34,7 +34,7 @@
               "tool": {
                 "id": "claude-code",
                 "name": "Claude Code",
-                "logo_url": null,
+                "logo_url": "logos/claude-code.png",
                 "kind": "harness",
                 "trend": "rising"
               }
@@ -61,7 +61,7 @@
               "tool": {
                 "id": "openclaw",
                 "name": "OpenClaw",
-                "logo_url": null,
+                "logo_url": "logos/openclaw.png",
                 "kind": "personal_agent",
                 "trend": "rising"
               }
@@ -76,7 +76,7 @@
               "tool": {
                 "id": "mac-mini",
                 "name": "Mac mini",
-                "logo_url": null,
+                "logo_url": "logos/mac-mini.png",
                 "kind": "device",
                 "trend": "rising"
               }
@@ -99,7 +99,7 @@
               "tool": {
                 "id": "wispr-flow",
                 "name": "Wispr Flow",
-                "logo_url": null,
+                "logo_url": "logos/wispr-flow.png",
                 "kind": "dictation",
                 "trend": "rising"
               }
@@ -117,5 +117,5 @@
     "filled_slots": 3,
     "tool_count": 5
   },
-  "rev": "d2e00e1269a96c17"
+  "rev": "5a2bfb05e87687dc"
 }

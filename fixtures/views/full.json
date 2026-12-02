@@ -23,7 +23,7 @@
               "tool": {
                 "id": "claude-opus",
                 "name": "Claude Opus",
-                "logo_url": null,
+                "logo_url": "logos/claude-opus.png",
                 "kind": "model",
                 "trend": "rising"
               }
@@ -34,7 +34,7 @@
               "tool": {
                 "id": "gpt",
                 "name": "GPT",
-                "logo_url": null,
+                "logo_url": "logos/gpt.png",
                 "kind": "model",
                 "trend": "rising"
               }
@@ -45,7 +45,7 @@
               "tool": {
                 "id": "claude-code",
                 "name": "Claude Code",
-                "logo_url": null,
+                "logo_url": "logos/claude-code.png",
                 "kind": "harness",
                 "trend": "rising"
               }
@@ -56,7 +56,7 @@
               "tool": {
                 "id": "codex",
                 "name": "Codex",
-                "logo_url": null,
+                "logo_url": "logos/codex.png",
                 "kind": "harness",
                 "trend": "rising"
               }
@@ -78,7 +78,7 @@
               "tool": {
                 "id": "gemini",
                 "name": "Gemini",
-                "logo_url": null,
+                "logo_url": "logos/gemini.png",
                 "kind": "model",
                 "trend": "steady"
               }
@@ -89,7 +89,7 @@
               "tool": {
                 "id": "kimi",
                 "name": "Kimi",
-                "logo_url": null,
+                "logo_url": "logos/kimi.png",
                 "kind": "model",
                 "trend": "rising"
               }
@@ -100,7 +100,7 @@
               "tool": {
                 "id": "cursor",
                 "name": "Cursor",
-                "logo_url": null,
+                "logo_url": "logos/cursor.png",
                 "kind": "harness",
                 "trend": "declining"
               }
@@ -111,7 +111,7 @@
               "tool": {
                 "id": "opencode",
                 "name": "OpenCode",
-                "logo_url": null,
+                "logo_url": "logos/opencode.png",
                 "kind": "harness",
                 "trend": "steady"
               }
@@ -133,7 +133,7 @@
               "tool": {
                 "id": "deepseek",
                 "name": "DeepSeek",
-                "logo_url": null,
+                "logo_url": "logos/deepseek.png",
                 "kind": "model",
                 "trend": "steady"
               }
@@ -144,7 +144,7 @@
               "tool": {
                 "id": "glm",
                 "name": "GLM",
-                "logo_url": null,
+                "logo_url": "logos/glm.png",
                 "kind": "model",
                 "trend": "rising"
               }
@@ -155,7 +155,7 @@
               "tool": {
                 "id": "pi",
                 "name": "pi",
-                "logo_url": null,
+                "logo_url": "logos/pi.png",
                 "kind": "harness",
                 "trend": "steady"
               }
@@ -166,7 +166,7 @@
               "tool": {
                 "id": "t3-code",
                 "name": "T3 Code",
-                "logo_url": null,
+                "logo_url": "logos/t3-code.png",
                 "kind": "harness",
                 "trend": "steady"
               }
@@ -195,7 +195,7 @@
               "tool": {
                 "id": "hermes",
                 "name": "Hermes",
-                "logo_url": null,
+                "logo_url": "logos/hermes.png",
                 "kind": "harness",
                 "trend": "rising"
               }
@@ -210,7 +210,7 @@
               "tool": {
                 "id": "vps",
                 "name": "VPS (Hetzner etc.)",
-                "logo_url": null,
+                "logo_url": "logos/vps.png",
                 "kind": "device",
                 "trend": "steady"
               }
@@ -221,7 +221,7 @@
               "tool": {
                 "id": "claude-sonnet",
                 "name": "Claude Sonnet",
-                "logo_url": null,
+                "logo_url": "logos/claude-sonnet.png",
                 "kind": "model",
                 "trend": "steady"
               }
@@ -238,7 +238,7 @@
               "tool": {
                 "id": "grok-bot",
                 "name": "Grok Bot",
-                "logo_url": null,
+                "logo_url": "logos/grok-bot.png",
                 "kind": "personal_agent",
                 "trend": "rising"
               }
@@ -253,7 +253,7 @@
               "tool": {
                 "id": "grok",
                 "name": "Grok",
-                "logo_url": null,
+                "logo_url": "logos/grok.png",
                 "kind": "model",
                 "trend": "steady"
               }
@@ -277,7 +277,7 @@
               "tool": {
                 "id": "wispr-flow",
                 "name": "Wispr Flow",
-                "logo_url": null,
+                "logo_url": "logos/wispr-flow.png",
                 "kind": "dictation",
                 "trend": "rising"
               }
@@ -329,7 +329,7 @@
               "tool": {
                 "id": "obsidian",
                 "name": "Obsidian",
-                "logo_url": null,
+                "logo_url": "logos/obsidian.png",
                 "kind": "memory_tool",
                 "trend": "rising"
               }
@@ -340,7 +340,7 @@
               "tool": {
                 "id": "notion",
                 "name": "Notion",
-                "logo_url": null,
+                "logo_url": "logos/notion.png",
                 "kind": "memory_tool",
                 "trend": "steady"
               }
@@ -351,7 +351,7 @@
               "tool": {
                 "id": "notebooklm",
                 "name": "NotebookLM",
-                "logo_url": null,
+                "logo_url": "logos/notebooklm.png",
                 "kind": "memory_tool",
                 "trend": "steady"
               }
@@ -362,7 +362,7 @@
               "tool": {
                 "id": "claude-mem",
                 "name": "claude-mem",
-                "logo_url": null,
+                "logo_url": "logos/claude-mem.png",
                 "kind": "memory_tool",
                 "trend": "steady"
               }
@@ -373,7 +373,7 @@
               "tool": {
                 "id": "mem0",
                 "name": "mem0",
-                "logo_url": null,
+                "logo_url": "logos/mem0.png",
                 "kind": "memory_tool",
                 "trend": "steady"
               }
@@ -392,5 +392,5 @@
     "tool_count": 23,
     "cost_monthly_usd": 320
   },
-  "rev": "9fad7b8b6509749f"
+  "rev": "f7cbdf5404130346"
 }
