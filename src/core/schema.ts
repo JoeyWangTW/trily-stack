@@ -175,6 +175,8 @@ export const PersonSchema = z.object({
   slug: id,
   display_name: z.string().min(1),
   handle: z.string().optional(),
+  /** X handle in its canonical casing (e.g. "AlexFinn"); drives the avatar and x.com links. */
+  x_handle: z.string().regex(/^[A-Za-z0-9_]{1,15}$/).optional(),
   x_user_id: z.string().nullable().optional(),
   avatar_url: z.string().url().nullable(),
   /** Our own one-line description. */

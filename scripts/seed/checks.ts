@@ -9,6 +9,7 @@ import {
   validateDoc,
   type Issue,
 } from "@/core";
+import { xAvatarUrl } from "@/components/people/xAvatar";
 
 export interface SeedInput {
   slots: unknown;
@@ -67,6 +68,11 @@ export function checkSeed(input: SeedInput): Issue[] {
   const slugs = new Set<string>();
   for (const person of people.data.people) {
     const at = `people/${person.slug}.json`;
+    if (person.handle && !person.x_handle) issues.push({ path: "people.json", message: `${person.slug}: missing x_handle` });
+    if (person.x_handle && person.handle && person.x_handle.toLowerCase() !== person.handle.toLowerCase())
+      issues.push({ path: "people.json", message: `${person.slug}: x_handle ${person.x_handle} != handle ${person.handle}` });
+    if (person.avatar_url && person.x_handle && person.avatar_url !== xAvatarUrl(person.x_handle))
+      issues.push({ path: "people.json", message: `${person.slug}: avatar_url must be ${xAvatarUrl(person.x_handle)} (URLs only, never rehosted)` });
     if (slugs.has(person.slug)) issues.push({ path: "people.json", message: `duplicate slug ${person.slug}` });
     slugs.add(person.slug);
     const raw = input.docs[person.slug];
