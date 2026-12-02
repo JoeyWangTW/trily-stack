@@ -59,6 +59,81 @@ describe("label renderer", () => {
     }
   });
 
+  /** Chart-row values by label: whether a logo <img>/letter badge sits before the name, and whether it is faded as stale. */
+  function chartParts(html: string): Map<string, { logo: string | null; badge: boolean; stale: boolean }> {
+    const out = new Map<string, { logo: string | null; badge: boolean; stale: boolean }>();
+    const re = /<div data-chart-part="([^"]+)"( data-stale="true")? style="([^"]*)">(.*?)<div style="display:flex;white-space:nowrap">/g;
+    for (const m of html.matchAll(re)) {
+      const src = /<img src="([^"]+)"/.exec(m[4]!)?.[1] ?? null;
+      out.set(m[1]!.replace(/&amp;/g, "&"), { logo: src, badge: m[4]!.length > 0, stale: !!m[2] && m[3]!.includes("opacity:0.45") });
+    }
+    return out;
+  }
+
+  describe.each(tones)("chart-row logos (%s)", (tone) => {
+    const render = (view: StackView, format: Format = "page") => renderToStaticMarkup(createElement(label.components[tone], { view, format }));
+
+    it("puts the tool logo next to each tool value", () => {
+      if (!karpathy) return;
+      const parts = chartParts(render(karpathy));
+      for (const [name, id] of [["Claude Opus 5.5", "claude-opus"], ["Claude Code", "claude-code"], ["Superwhisper", "superwhisper"]] as const)
+        expect(parts.get(name)?.logo).toMatch(new RegExp(`/logos/${id}\\.png$`));
+    });
+
+    it("shows a logo per tool when a row lists several", () => {
+      const full = fixtures.find((f) => f.id === "full")!.view;
+      const parts = chartParts(render(full));
+      expect(parts.get("Claude Opus 5.5")?.logo).toContain("/logos/claude-opus.png");
+      expect(parts.get("GPT 5.5")?.logo).toContain("/logos/gpt.png");
+      expect(parts.get("Claude Code")?.logo).toContain("/logos/claude-code.png");
+      expect(parts.get("Codex")?.logo).toContain("/logos/codex.png");
+    });
+
+    it("greys a stale tool, logo included", () => {
+      if (!karpathy) return;
+      const sw = chartParts(render(karpathy)).get("Superwhisper");
+      expect(sw?.stale).toBe(true);
+      expect(sw?.logo).toContain("/logos/superwhisper.png");
+      expect(chartParts(render(karpathy)).get("Claude Code")?.stale).toBe(false);
+    });
+
+    it("gives non-tool values no product logo", () => {
+      const full = fixtures.find((f) => f.id === "full")!.view;
+      const parts = chartParts(render(full));
+      for (const name of ["Desktop app", "Voice chat", "Instruction files"]) {
+        expect(parts.has(name)).toBe(true);
+        expect(parts.get(name)!.badge).toBe(false);
+      }
+      if (karpathy) expect(chartParts(render(karpathy)).get("Dictation")?.badge).toBe(false);
+    });
+
+    it("falls back to a letter badge for a tool without a logo file", () => {
+      const noLogos = fixtures.find((f) => f.id === "no-logos")!.view;
+      const zeta = chartParts(render(noLogos)).get("Zeta 1.0");
+      expect(zeta?.badge).toBe(true);
+      expect(zeta?.logo).toBeNull();
+    });
+  });
+
+  it("taste OG facts rows carry a logo per tool", () => {
+    if (!karpathy) return;
+    const parts = chartParts(renderToStaticMarkup(createElement(label.components.taste, { view: karpathy, format: "og" })));
+    expect(parts.get("Claude Opus 5.5")?.logo).toContain("/logos/claude-opus.png");
+    expect(parts.get("Claude Code")?.logo).toContain("/logos/claude-code.png");
+    expect(parts.get("Desktop app")?.badge).toBe(false);
+  });
+
+  it("keeps logos in the INGREDIENTS list, a bit larger", () => {
+    if (!karpathy) return;
+    const taste = renderToStaticMarkup(createElement(label.components.taste, { view: karpathy, format: "page" }));
+    const ing = taste.slice(taste.indexOf("INGREDIENTS:"));
+    expect(ing).toMatch(/<img src="[^"]*\/logos\/claude-opus\.png" width="24" height="24"/);
+    expect(ing).toMatch(/<img src="[^"]*\/logos\/superwhisper\.png" width="24"/);
+    const meme = renderToStaticMarkup(createElement(label.components.meme, { view: karpathy, format: "page" }));
+    const stickers = meme.slice(meme.indexOf(">INGREDIENTS<"));
+    expect(stickers).toMatch(/<img src="[^"]*\/logos\/claude-code\.png" width="28" height="28"/);
+  });
+
   it("clips long names", () => {
     expect(clip("Experimental Frontier Reasoning Model", 12)).toBe("Experimenta…");
     expect(clip("Codex", 12)).toBe("Codex");
