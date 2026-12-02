@@ -1,44 +1,39 @@
-// WP-C2 owns this folder. STUB: replace both designs. Must stay Satori-compatible.
-import type { Renderer, RendererProps } from "@/core/types";
+// WP-C2: "AI Facts" label renderer. Taste and meme are separate designs (taste.tsx, meme.tsx); derivations live in model.ts.
+import type { Renderer, StackView } from "@/core/types";
 import { brand } from "@/config/brand";
-import { Col, PoweredBy, ROLE_LABEL, Row, frameStyle, ownerLine, stackLink, toolParts } from "../shared";
+import { stackLink } from "../shared";
+import { LabelTaste } from "./taste";
+import { LabelMeme } from "./meme";
+import { clip, containsTools, isCompiled, toolsByWeight, warnings } from "./model";
 
-function LabelTaste({ view, format }: RendererProps) {
-  return (
-    <div style={frameStyle(format, { background: "#fff", color: "#000", padding: 40, fontFamily: "Helvetica, Arial, sans-serif" })}>
-      <Col style={{ border: "3px solid #000", padding: 20, flexGrow: 1 }}>
-        <div style={{ display: "flex", fontSize: 48, fontWeight: 900 }}>AI Stack Facts</div>
-        <div style={{ display: "flex", fontSize: 18, borderBottom: "10px solid #000", paddingBottom: 8 }}>{`${ownerLine(view)} · ${view.as_of}`}</div>
-        {view.slots.map((slot) => (
-          <Col key={slot.key} style={{ borderBottom: "1px solid #000", padding: "6px 0" }}>
-            <div style={{ display: "flex", fontSize: 22, fontWeight: 700 }}>{slot.label}</div>
-            {slot.rigs.map((rig, i) => (
-              <Row key={i} style={{ justifyContent: "space-between", fontSize: 18 }}>
-                <div style={{ display: "flex" }}>{rig.parts.map((p) => p.label).join(" · ")}</div>
-                <div style={{ display: "flex" }}>{rig.weight_pct != null ? `${rig.weight_pct}%` : ROLE_LABEL[rig.role]}</div>
-              </Row>
-            ))}
-          </Col>
-        ))}
-        <div style={{ display: "flex", fontSize: 16, marginTop: 8 }}>{`Tools: ${view.stats.tool_count} · Slots: ${view.stats.filled_slots}`}</div>
-      </Col>
-      <PoweredBy color="#000" />
-    </div>
+function list(items: string[]): string {
+  if (items.length <= 1) return items.join("");
+  return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+}
+
+function topTools(view: StackView, n: number): string {
+  return list(
+    toolsByWeight(view)
+      .slice(0, n)
+      .map((t) => clip(t.part.label, 28)),
   );
 }
 
-function LabelMeme({ view, format }: RendererProps) {
-  return (
-    <div style={frameStyle(format, { background: "#111", color: "#ffe14d", padding: 40, fontFamily: "Courier New, monospace" })}>
-      <div style={{ display: "flex", fontSize: 44, fontWeight: 700 }}>⚠ WARNING: CONTAINS AGENTS</div>
-      <Col style={{ flexGrow: 1, marginTop: 16 }}>
-        {toolParts(view).map((p) => (
-          <div key={p.label} style={{ display: "flex", fontSize: 24 }}>{`- ${p.label.toUpperCase()}`}</div>
-        ))}
-      </Col>
-      <PoweredBy color="#ffe14d" />
-    </div>
-  );
+function tasteCopy(view: StackView): string {
+  const tools = topTools(view, 3) || "nothing declared yet";
+  const head = isCompiled(view)
+    ? `AI Facts for ${view.owner.display_name}, compiled from public posts: ${tools}.`
+    : `My AI Facts: ${tools}. Serving size: 1 builder.`;
+  return `${head} ${brand.poweredBy}\n${stackLink(view)}`;
+}
+
+function memeCopy(view: StackView): string {
+  const c = list(containsTools(view, 3).shown.map((p) => clip(p.label, 28)));
+  const fine = warnings(view, 4).find((w) => !w.startsWith("Contains")) ?? "";
+  const head = isCompiled(view)
+    ? `Read the label: ${view.owner.display_name}'s AI stack (compiled from public posts) contains ${c}.`
+    : `Read the label before use. My AI stack contains ${c}. ${fine}`.trim();
+  return `${head} ${brand.poweredBy}\n${stackLink(view)}`;
 }
 
 export const label: Renderer = {
@@ -46,8 +41,5 @@ export const label: Renderer = {
   name: "Label",
   formats: ["page", "og", "banner"],
   components: { taste: LabelTaste, meme: LabelMeme },
-  shareCopy: {
-    taste: (v) => `AI Stack Facts for ${v.owner.display_name}: ${v.stats.tool_count} tools across ${v.stats.filled_slots} categories. ${brand.poweredBy}\n${stackLink(v)}`,
-    meme: (v) => `Warning label for my workflow: ${toolParts(v).slice(0, 3).map((p) => p.label).join(", ")}. ${brand.poweredBy}\n${stackLink(v)}`,
-  },
+  shareCopy: { taste: tasteCopy, meme: memeCopy },
 };
