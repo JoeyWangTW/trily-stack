@@ -193,9 +193,33 @@ export function validateForSave(doc: StackDoc, registry: SlotRegistry, tools: To
     if (slot) errors.slots[slot] ??= msg;
     else errors.general ??= msg;
   }
+  for (const entry of snap?.entries ?? []) {
+    const need = NEEDS_ONE_OF[entry.slot];
+    if (need && entry.rigs.some((r) => !need.facets.some((k) => r.facets[k] !== undefined))) errors.slots[entry.slot] ??= need.message;
+  }
   const parsed = StackDocSchema.safeParse(doc);
   if (!parsed.success) errors.general ??= parsed.error.issues[0]?.message ?? "Invalid stack.";
   return errors;
+}
+
+/** Builder-only rule on top of validateDoc: each rig must carry the slot's main choice. */
+const NEEDS_ONE_OF: Record<string, { facets: string[]; message: string }> = {
+  coding_agent: { facets: ["model", "harness"], message: "Pick a model or a harness, or skip this slot." },
+};
+
+export type SlotStatus = "empty" | "ready" | "attention";
+
+/**
+ * Per-slot state for the counter, from the same rules Save uses: "ready" passes validation,
+ * "attention" was started but would block Save, "empty" is untouched (dropped on save).
+ */
+export function slotStatuses(doc: StackDoc, registry: SlotRegistry, tools: ToolIndex, people: Person[]): Record<string, SlotStatus> {
+  const normalized = normalizeDoc(doc, registry);
+  const errors = validateForSave(normalized, registry, tools, people);
+  const present = new Set(currentEntries(normalized).map((e) => e.slot));
+  const out: Record<string, SlotStatus> = {};
+  for (const def of registry.slots) out[def.key] = errors.slots[def.key] ? "attention" : present.has(def.key) ? "ready" : "empty";
+  return out;
 }
 
 /** Fresh ids so a remixed copy never overwrites the original. */

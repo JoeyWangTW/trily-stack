@@ -10,6 +10,7 @@ import { PoweredByMark } from "@/components/brand/PoweredByMark";
 import { RenderBoundary, RenderedStack, VariantPicker } from "@/components/builder/RenderPreview";
 import { intentText, xIntentUrl } from "@/components/builder/model";
 import { siteOrigin } from "@/components/builder/storage";
+import { HandleLine, XAvatar } from "@/components/builder/XAvatar";
 import s from "@/components/builder/builder.module.css";
 
 function subscribe(cb: () => void) {
@@ -78,9 +79,12 @@ function SharedStackView({ doc, hash }: { doc: StackDoc; hash: string }) {
 
   return (
     <div className={s.shareLayout}>
-      <div style={{ textAlign: "center" }}>
-        <h1 style={{ margin: 0 }}>{view.title}</h1>
-        {handle && <p className="muted" style={{ margin: "4px 0 0", fontSize: 14 }}>{`@${handle} · self-reported, unverified`}</p>}
+      <div style={{ display: "flex", alignItems: "center", gap: 14, maxWidth: "100%" }}>
+        <XAvatar handle={handle} name={view.owner.display_name || view.title} size={56} />
+        <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
+          <h1 style={{ margin: 0, fontSize: "clamp(24px, 5vw, 32px)", lineHeight: 1.15 }}>{view.title}</h1>
+          {handle && <HandleLine handle={handle} />}
+        </div>
       </div>
 
       <div className={s.toolbar}>
@@ -98,9 +102,10 @@ function SharedStackView({ doc, hash }: { doc: StackDoc; hash: string }) {
       </div>
 
       <section style={{ width: "100%", maxWidth: 900 }}>
-        <h2 style={{ fontSize: 16, margin: "8px 0" }}>Other designs</h2>
-        <VariantPicker view={view} variant={variant} tone={tone} thumbWidth={vw < 600 ? Math.floor((vw - 76) / 2) : 180}
-          onPick={(v, t) => { setVariant(v); setTone(t); }} />
+        <h2 style={{ fontSize: 18, margin: "8px 0 4px" }}>Other designs</h2>
+        <p className="muted" style={{ margin: "0 0 12px", fontSize: 14 }}>Tap one to switch the card above.</p>
+        <VariantPicker view={view} variant={variant} tone={tone} columns={vw < 700 ? 1 : 2}
+          onPick={(v, t) => { setVariant(v); setTone(t); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
       </section>
 
       <div className={s.toolbar}>

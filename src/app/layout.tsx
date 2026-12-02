@@ -17,7 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Link href="/" style={{ fontWeight: 800, fontSize: 20, textDecoration: "none" }}>{brand.name}</Link>
           <nav style={{ display: "flex", gap: 16, fontSize: 14 }}>
             <Link href="/build/">Build</Link>
-            <Link href="/u/karpathy/">Examples</Link>
+            <Link href="/u/">Examples</Link>
             <Link href="/lab/">Lab</Link>
           </nav>
         </header>

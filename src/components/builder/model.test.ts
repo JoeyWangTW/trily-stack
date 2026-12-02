@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { StackDocSchema, type Rig, type StackDoc } from "@/core";
 import { decodeShareHash, getPeople, getSlotDefs, getTools, newAnonStackDoc, shareUrl, viewOf } from "@/data";
 import {
-  handleError, intentText, normalizeDoc, remixCopy, setSlotRigs, sortToolsByPrior, toggleRef, toolsFor, validateForSave, xIntentUrl,
+  handleError, hasErrors, intentText, normalizeDoc, remixCopy, setSlotRigs, slotStatuses, sortToolsByPrior, toggleRef, toolsFor, validateForSave, xIntentUrl,
 } from "./model";
 
 const slots = [...getSlotDefs()].sort((a, b) => a.order - b.order);
@@ -129,5 +129,38 @@ describe("X intent", () => {
     const u = new URL(xIntentUrl("hi there", "https://example.test/s/#d=abc"));
     expect(u.origin + u.pathname).toBe("https://x.com/intent/tweet");
     expect(u.searchParams.get("url")).toBe("https://example.test/s/#d=abc");
+  });
+});
+
+describe("slot readiness counter", () => {
+  const statuses = (doc: StackDoc) => slotStatuses(doc, registry, toolIndex, people);
+  const save = (doc: StackDoc) => validateForSave(normalizeDoc(doc, registry), registry, toolIndex, people);
+
+  it("counts untouched slots as empty, not filled", () => {
+    expect(Object.values(statuses(draft()))).toEqual(["empty", "empty", "empty", "empty"]);
+  });
+
+  it("flags a started personal agent with runs on + device but no agent, and Save agrees", () => {
+    let doc = setSlotRigs(draft(), "personal_agent", [{ role: "primary", facets: { runs_on: { enum: "local_machine" }, device: [{ tool: "mac-mini" }] } }]);
+    doc = setSlotRigs(doc, "dictation", [{ role: "primary", facets: { tool: [{ tool: "wispr-flow" }] } }]);
+    const st = statuses(doc);
+    expect(st.personal_agent).toBe("attention");
+    expect(st.dictation).toBe("ready");
+    expect(save(doc).slots.personal_agent).toMatch(/agent/i);
+    expect(save(doc).slots.dictation).toBeUndefined();
+  });
+
+  it("needs a model or harness in every coding rig (client alone is not enough)", () => {
+    const clientOnly = setSlotRigs(draft(), "coding_agent", [{ role: "primary", facets: { client: { enum: "cli" } } }]);
+    expect(statuses(clientOnly).coding_agent).toBe("attention");
+    expect(save(clientOnly).slots.coding_agent).toMatch(/model or a harness/);
+    const withHarness = setSlotRigs(draft(), "coding_agent", [{ role: "primary", facets: { harness: [{ tool: "codex" }], client: { enum: "cli" } } }]);
+    expect(statuses(withHarness).coding_agent).toBe("ready");
+  });
+
+  it("memory is ready with methods; ready slots alone let Save pass", () => {
+    const doc = setSlotRigs(draft(), "memory", [{ role: "primary", facets: { methods: { enums: ["notes_vault"] } } }]);
+    expect(statuses(doc).memory).toBe("ready");
+    expect(hasErrors(save(doc))).toBe(false);
   });
 });
