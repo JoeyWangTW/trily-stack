@@ -2,6 +2,7 @@
 import { contentHash } from "./hash";
 import { getDefaultSlotRegistry, type SlotRegistry, type ToolIndex } from "./registry";
 import type { Person, Snapshot, StackDoc, ToolRef, FacetDef } from "./schema";
+import { isStale } from "./validate";
 import type { PartView, RigView, SlotView, StackView, ToolView } from "./types";
 
 export interface ViewContext {
@@ -53,6 +54,7 @@ function expandSlots(snap: Snapshot, tools: ToolIndex, registry: SlotRegistry): 
   for (const def of registry.slots) {
     const entry = snap.entries.find((e) => e.slot === def.key);
     if (!entry) continue;
+    const stale = isStale(entry, snap.as_of);
     const rigs: RigView[] = [];
     const sortedRigs = [...entry.rigs].sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role));
     for (const rig of sortedRigs) {
@@ -74,6 +76,7 @@ function expandSlots(snap: Snapshot, tools: ToolIndex, registry: SlotRegistry): 
         }
       }
       if (parts.length === 0) continue;
+      if (stale) for (const p of parts) p.stale = true;
       const rv: RigView = { role: rig.role, parts };
       if (rig.weight_pct != null) rv.weight_pct = rig.weight_pct;
       if (rig.cost_monthly_usd != null) rv.cost_monthly_usd = rig.cost_monthly_usd;

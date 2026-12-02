@@ -147,4 +147,11 @@ describe("isStale", () => {
     expect(isStale(entry, "2025-08-24")).toBe(false);
     expect(isStale({ last_confirmed: "2020-01-01" }, "2026-01-01")).toBe(false);
   });
+  it("toView flags parts of stale carried-forward entries", () => {
+    const view = toView(karpathy, "current", tools, { slots: registry, people });
+    const dictation = view.slots.find((s) => s.key === "dictation")!;
+    expect(dictation.rigs.flatMap((r) => r.parts).every((p) => p.stale === true)).toBe(true);
+    const coding = view.slots.find((s) => s.key === "coding_agent")!;
+    expect(coding.rigs.flatMap((r) => r.parts).some((p) => p.stale)).toBe(false);
+  });
 });

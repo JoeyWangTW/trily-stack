@@ -18,6 +18,8 @@ export interface PartView {
   facet: string;
   label: string; // e.g. "Claude Opus 5.5"
   tool?: ToolView;
+  /** Carried forward and last confirmed >12 months before the snapshot's as_of (render greyed out). */
+  stale?: boolean;
 }
 
 export interface RigView {
