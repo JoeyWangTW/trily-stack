@@ -4,11 +4,12 @@ import { brand } from "@/config/brand";
 import type { Rig, SlotRegistry, StackDoc, StackView, ToolIndex, Tone, VariantId } from "@/core";
 import { decodeShareHash, getPeople, getSlotDefs, getTools, newAnonStackDoc, shareUrl, viewOf } from "@/data";
 import {
-  NAME_MAX, currentEntries, handleError, hasErrors, normalizeDoc, remixCopy, setSlotRigs, validateForSave, type FormErrors,
+  NAME_MAX, currentEntries, handleError, hasErrors, normalizeDoc, normalizeHandle, remixCopy, setSlotRigs, slotStatuses, validateForSave, type FormErrors,
 } from "./model";
 import { deleteLocalStack, getLocalStack, listLocalStacks, siteOrigin, upsertLocalStack, type LocalStack, type PendingTool } from "./storage";
 import { SlotCard } from "./SlotCard";
 import { RenderedStack, VariantPicker } from "./RenderPreview";
+import { HandleLine, XAvatar } from "./XAvatar";
 import s from "./builder.module.css";
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -118,7 +119,10 @@ function Builder({ initial }: { initial: Initial }) {
     }
   };
 
-  const filled = view?.stats.filled_slots ?? 0;
+  const statuses = useMemo(() => slotStatuses(doc, reg.slots, reg.toolIndex, people), [doc, reg, people]);
+  const ready = slots.filter((x) => statuses[x.key] === "ready").length;
+  const attention = slots.filter((x) => statuses[x.key] === "attention");
+  const shownHandle = liveHandleError ? "" : normalizeHandle(owner.handle ?? "");
 
   return (
     <div>
@@ -158,12 +162,26 @@ function Builder({ initial }: { initial: Initial }) {
 
         <aside className={s.aside} aria-label="Preview">
           <div className={s.saveBar}>
+            {(owner.display_name?.trim() || shownHandle) && (
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <XAvatar handle={shownHandle} name={owner.display_name ?? ""} size={40} />
+                <div style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
+                  <strong style={{ fontSize: 15 }}>{owner.display_name?.trim() || "Your name"}</strong>
+                  {shownHandle && <HandleLine handle={shownHandle} />}
+                </div>
+              </div>
+            )}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-              <span className="muted" style={{ fontSize: 14 }}>{`${filled} of ${slots.length} slots filled`}</span>
+              <span style={{ display: "flex", flexDirection: "column", fontSize: 14 }}>
+                <span className="muted" aria-live="polite">{`${ready} of ${slots.length} slots ready`}</span>
+                {attention.length > 0 && (
+                  <span className={s.attention}>{`${attention.length} need${attention.length === 1 ? "s" : ""} attention: ${attention.map((x) => x.label).join(", ")}`}</span>
+                )}
+              </span>
               <button type="button" className="btn" onClick={save}>{initial.source === "edit" ? "Save changes" : "Save & get link"}</button>
             </div>
             {errors?.general && <span className={s.error} role="alert">{errors.general}</span>}
-            {errors && hasErrors(errors) && !errors.general && <span className={s.error}>Fix the highlighted fields first.</span>}
+            {errors && hasErrors(errors) && !errors.general && <span className={s.error}>Fix the highlighted fields first, or clear those slots.</span>}
             {saved && (
               <>
                 <span style={{ fontSize: 14 }}>Saved on this device. Your share link:</span>
@@ -178,9 +196,9 @@ function Builder({ initial }: { initial: Initial }) {
 
           {view && (
             <>
-              <RenderedStack view={view} variant={doc.stack.default_variant} tone={doc.stack.default_tone} format="og" maxWidth={420} />
+              <RenderedStack view={view} variant={doc.stack.default_variant} tone={doc.stack.default_tone} format="og" maxWidth={460} />
               <span className={s.label}>Pick a design <span className={s.hint}>sets the default for your share page</span></span>
-              <VariantPicker view={view} variant={doc.stack.default_variant} tone={doc.stack.default_tone} thumbWidth={190} onPick={pick} />
+              <VariantPicker view={view} variant={doc.stack.default_variant} tone={doc.stack.default_tone} columns={2} onPick={pick} />
             </>
           )}
 

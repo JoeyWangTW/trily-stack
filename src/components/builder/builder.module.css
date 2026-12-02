@@ -1,6 +1,6 @@
 .layout { display: flex; gap: 28px; align-items: flex-start; }
 .form { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-.aside { flex: 0 0 420px; position: sticky; top: 16px; display: flex; flex-direction: column; gap: 12px; }
+.aside { flex: 0 0 460px; position: sticky; top: 16px; display: flex; flex-direction: column; gap: 12px; }
 
 .card { background: #fff; border: 1px solid #e6e6e0; border-radius: 14px; padding: 16px 18px; }
 .cardHead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
@@ -47,10 +47,13 @@
 
 .linkBtn { font: inherit; font-size: 14px; background: none; border: 0; color: #5b5bd6; cursor: pointer; padding: 4px 0; text-decoration: underline; }
 
-.thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
-.thumb { border: 2px solid transparent; border-radius: 8px; padding: 4px; background: #fff; cursor: pointer; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; font: inherit; font-size: 12px; }
+.thumbs { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; }
+.thumb { border: 2px solid transparent; border-radius: 10px; padding: 4px; background: #fff; cursor: pointer; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; font: inherit; font-size: 14px; }
+.thumb:hover { border-color: #ccc; }
 .thumb[aria-pressed="true"] { border-color: #5b5bd6; }
-.thumbLabel { display: flex; gap: 4px; color: #444; }
+.thumbLabel { display: flex; gap: 6px; align-items: center; color: #444; padding: 0 2px 2px; }
+.current { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: #5b5bd6; }
+.attention { color: #b45309; font-size: 13px; }
 
 .saveBar { display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid #e6e6e0; border-radius: 14px; padding: 14px 16px; }
 .shareBox { display: flex; gap: 6px; }

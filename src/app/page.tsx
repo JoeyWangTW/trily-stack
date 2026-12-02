@@ -3,12 +3,13 @@ import Link from "next/link";
 import { brand } from "@/config/brand";
 import { PeopleGrid } from "@/components/people/PersonCard";
 import { personSummaries, popularTools } from "@/components/people/personData";
+import { RisingTools } from "@/components/home/RisingTools";
 
 const SLOTS = ["Coding agent", "Personal agent", "Dictation", "Memory"];
 
 export default function Home() {
   const people = personSummaries();
-  const tools = popularTools();
+  const tools = popularTools(Infinity);
   return (
     <main>
       <section style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 18, padding: "56px 0 40px" }}>
@@ -34,19 +35,11 @@ export default function Home() {
       </section>
 
       <section style={{ display: "flex", flexDirection: "column", gap: 10, margin: "8px 0 40px" }}>
-        <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", columnGap: 10, rowGap: 2 }}>
           <h2 style={{ margin: 0, fontSize: 16 }}>Rising right now</h2>
           <span className="muted" style={{ fontSize: 13 }}>tools on the up, and how many stacks below use them</span>
         </div>
-        <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 6 }}>
-          {tools.map((t) => (
-            <span key={t.id} style={{ display: "inline-flex", alignItems: "center", gap: 6, flexShrink: 0, padding: "7px 14px", borderRadius: 999, background: "#fff", border: "1px solid #e4e4dc", fontSize: 14 }}>
-              <span style={{ color: "#11632f", fontWeight: 700 }}>↑</span>
-              <span>{t.name}</span>
-              {t.count > 0 && <span style={{ fontSize: 12, color: "#777" }}>{`× ${t.count}`}</span>}
-            </span>
-          ))}
-        </div>
+        <RisingTools tools={tools} />
       </section>
 
       <section style={{ display: "flex", flexDirection: "column", gap: 16 }}>
