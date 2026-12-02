@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "stack": {
+    "id": "stk_theo",
+    "slug": "theo",
+    "owner": {
+      "type": "person",
+      "person_id": "per_theo"
+    },
+    "title": "Theo's AI stack",
+    "listed": true,
+    "unofficial": true,
+    "default_variant": "label",
+    "default_tone": "taste",
+    "owner_x_user_id": null,
+    "claimed_at": null
+  },
+  "snapshots": [
+    {
+      "id": "snp_theo_2026_02",
+      "as_of": "2026-02-07",
+      "is_current": false,
+      "source_kind": "curated",
+      "entries": [
+        {
+          "slot": "coding_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "model": [
+                  {
+                    "tool": "gpt",
+                    "version": "5.3 Codex"
+                  }
+                ],
+                "harness": [
+                  {
+                    "tool": "codex"
+                  }
+                ]
+              }
+            }
+          ],
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "2020279916760355142",
+              "url": "https://x.com/theo/status/2020279916760355142",
+              "posted_on": "2026-02-07",
+              "stance": "first_person",
+              "note": "Three weeks on GPT-5.3 Codex inside Codex"
+            },
+            {
+              "kind": "x_post",
+              "post_id": "1953507203979391011",
+              "url": "https://x.com/theo/status/1953507203979391011",
+              "posted_on": "2025-08-07",
+              "stance": "first_person",
+              "note": "Heavy GPT-5 user from launch week"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snp_theo_2026_07",
+      "as_of": "2026-07-17",
+      "is_current": false,
+      "source_kind": "curated",
+      "entries": [
+        {
+          "slot": "coding_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "model": [
+                  {
+                    "tool": "gpt",
+                    "version": "5.6"
+                  },
+                  {
+                    "tool": "kimi",
+                    "version": "K3"
+                  }
+                ],
+                "harness": [
+                  {
+                    "tool": "claude-code"
+                  }
+                ]
+              }
+            }
+          ],
+          "note": "Seen in a demo video; T3 Code is his own product",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "2078217355780624864",
+              "url": "https://x.com/theo/status/2078217355780624864",
+              "posted_on": "2026-07-17",
+              "stance": "demo",
+              "note": "Video running GPT 5.6 and Kimi K3 inside the Claude Code harness; also shows his own T3 Code"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snp_theo_2026_10",
+      "as_of": "2026-10-29",
+      "is_current": true,
+      "source_kind": "curated",
+      "entries": [
+        {
+          "slot": "coding_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "model": [
+                  {
+                    "tool": "gpt",
+                    "version": "5.6"
+                  },
+                  {
+                    "tool": "kimi",
+                    "version": "K3"
+                  }
+                ],
+                "harness": [
+                  {
+                    "tool": "claude-code"
+                  }
+                ]
+              }
+            }
+          ],
+          "note": "No new usage claim; latest post is about his own T3 Code",
+          "confidence": "medium",
+          "carried_forward": true,
+          "last_confirmed": "2026-07-17",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "2078217355780624864",
+              "url": "https://x.com/theo/status/2078217355780624864",
+              "posted_on": "2026-07-17",
+              "stance": "demo",
+              "note": "Video running GPT 5.6 and Kimi K3 inside the Claude Code harness; also shows his own T3 Code"
+            },
+            {
+              "kind": "x_post",
+              "post_id": "2115911518663647662",
+              "url": "https://x.com/theo/status/2115911518663647662",
+              "posted_on": "2026-10-29",
+              "stance": "company_product",
+              "note": "Explains why he builds T3 Code instead of using Claude Code or Codex"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

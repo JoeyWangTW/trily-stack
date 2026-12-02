@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "stack": {
+    "id": "stk_levelsio",
+    "slug": "levelsio",
+    "owner": {
+      "type": "person",
+      "person_id": "per_levelsio"
+    },
+    "title": "Pieter Levels's AI stack",
+    "listed": true,
+    "unofficial": true,
+    "default_variant": "layers",
+    "default_tone": "meme",
+    "owner_x_user_id": null,
+    "claimed_at": null
+  },
+  "snapshots": [
+    {
+      "id": "snp_levelsio_2025_02",
+      "as_of": "2025-02-22",
+      "is_current": false,
+      "source_kind": "curated",
+      "entries": [
+        {
+          "slot": "coding_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "harness": [
+                  {
+                    "tool": "cursor"
+                  }
+                ],
+                "client": {
+                  "enum": "ide"
+                }
+              }
+            }
+          ],
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "1893385114496766155",
+              "url": "https://x.com/levelsio/status/1893385114496766155",
+              "posted_on": "2025-02-22",
+              "stance": "first_person",
+              "note": "Built a flight sim game entirely with Cursor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snp_levelsio_2025_08",
+      "as_of": "2025-08-18",
+      "is_current": true,
+      "source_kind": "curated",
+      "entries": [
+        {
+          "slot": "coding_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "note": "On a $5 Hetzner VPS via Termius",
+              "facets": {
+                "harness": [
+                  {
+                    "tool": "claude-code"
+                  }
+                ],
+                "client": {
+                  "enum": "remote_ssh"
+                }
+              }
+            },
+            {
+              "role": "secondary",
+              "facets": {
+                "harness": [
+                  {
+                    "tool": "cursor",
+                    "detail": "Cursor CLI on the server"
+                  }
+                ],
+                "client": {
+                  "enum": "cli"
+                }
+              }
+            }
+          ],
+          "note": "Codes straight on production servers",
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "1957518592284717558",
+              "url": "https://x.com/levelsio/status/1957518592284717558",
+              "posted_on": "2025-08-18",
+              "stance": "first_person",
+              "note": "Develops directly on the server with Claude Code or Cursor CLI"
+            },
+            {
+              "kind": "x_post",
+              "post_id": "1953022273595506910",
+              "url": "https://x.com/levelsio/status/1953022273595506910",
+              "posted_on": "2025-08-06",
+              "stance": "first_person",
+              "note": "Runs Claude Code on a $5 Hetzner VPS over SSH from Termius"
+            },
+            {
+              "kind": "x_post",
+              "post_id": "1947271527428211023",
+              "url": "https://x.com/levelsio/status/1947271527428211023",
+              "posted_on": "2025-07-21",
+              "stance": "first_person",
+              "note": "Coding with Cursor plus Claude Code"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

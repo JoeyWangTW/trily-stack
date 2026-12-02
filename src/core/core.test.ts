@@ -112,13 +112,13 @@ describe("toView", () => {
   it("orders rigs by role and has no diff for the oldest snapshot", () => {
     const old = toView(karpathy, "snp_karpathy_2025_08", tools, { people });
     expect(old.slots[0]!.rigs.map((r) => r.role)).toEqual(["primary", "secondary", "specific_tasks"]);
-    expect(old.changes_since_previous).toBeUndefined();
+    expect(toView(karpathy, "snp_karpathy_2025_02", tools, { people }).changes_since_previous).toBeUndefined();
   });
 
   it("falls back for unknown snapshot / custom tools", () => {
     expect(() => toView(karpathy, "nope", tools)).toThrow();
     const doc = structuredClone(karpathy);
-    doc.snapshots[1]!.entries[0]!.rigs[0]!.facets.harness = [{ custom_name: "My Harness" }];
+    doc.snapshots.find((s) => s.is_current)!.entries[0]!.rigs[0]!.facets.harness = [{ custom_name: "My Harness" }];
     const v = toView(doc, "current", tools);
     const part = v.slots[0]!.rigs[0]!.parts[1]!;
     expect(part.tool).toEqual({ id: "custom:my-harness", name: "My Harness", logo_url: null, kind: "harness", trend: null });

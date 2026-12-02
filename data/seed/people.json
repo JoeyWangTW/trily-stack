@@ -8,8 +8,78 @@
       "handle": "karpathy",
       "x_user_id": null,
       "avatar_url": null,
-      "bio_note": "AI researcher and educator.",
+      "bio_note": "AI researcher and educator who coined the term vibe coding.",
       "stack_id": "stk_karpathy"
+    },
+    {
+      "id": "per_rileybrown",
+      "slug": "rileybrown",
+      "display_name": "Riley Brown",
+      "handle": "rileybrown",
+      "x_user_id": null,
+      "avatar_url": null,
+      "bio_note": "Creator who builds apps with AI agents and teaches it on camera.",
+      "stack_id": "stk_rileybrown"
+    },
+    {
+      "id": "per_alexfinn",
+      "slug": "alexfinn",
+      "display_name": "Alex Finn",
+      "handle": "AlexFinn",
+      "x_user_id": null,
+      "avatar_url": null,
+      "bio_note": "Founder and creator who shares his AI agent setups.",
+      "stack_id": "stk_alexfinn"
+    },
+    {
+      "id": "per_mckaywrigley",
+      "slug": "mckaywrigley",
+      "display_name": "McKay Wrigley",
+      "handle": "mckaywrigley",
+      "x_user_id": null,
+      "avatar_url": null,
+      "bio_note": "Builder and AI coding teacher who runs several agents in parallel.",
+      "stack_id": "stk_mckaywrigley"
+    },
+    {
+      "id": "per_garrytan",
+      "slug": "garrytan",
+      "display_name": "Garry Tan",
+      "handle": "garrytan",
+      "x_user_id": null,
+      "avatar_url": null,
+      "bio_note": "Y Combinator president and CEO who still ships code daily.",
+      "stack_id": "stk_garrytan"
+    },
+    {
+      "id": "per_gregisenberg",
+      "slug": "gregisenberg",
+      "display_name": "Greg Isenberg",
+      "handle": "gregisenberg",
+      "x_user_id": null,
+      "avatar_url": null,
+      "bio_note": "Startup founder and podcaster focused on AI-native products.",
+      "stack_id": "stk_gregisenberg"
+    },
+    {
+      "id": "per_levelsio",
+      "slug": "levelsio",
+      "display_name": "Pieter Levels",
+      "handle": "levelsio",
+      "x_user_id": null,
+      "avatar_url": null,
+      "bio_note": "Indie maker who ships solo products, often straight on the server.",
+      "stack_id": "stk_levelsio"
+    },
+    {
+      "id": "per_theo",
+      "slug": "theo",
+      "display_name": "Theo",
+      "handle": "theo",
+      "x_user_id": null,
+      "avatar_url": null,
+      "bio_note": "Developer, YouTuber and founder building his own AI coding tools.",
+      "stack_id": "stk_theo"
     }
   ]
 }

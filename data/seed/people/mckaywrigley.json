@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "stack": {
+    "id": "stk_mckaywrigley",
+    "slug": "mckaywrigley",
+    "owner": {
+      "type": "person",
+      "person_id": "per_mckaywrigley"
+    },
+    "title": "McKay Wrigley's AI stack",
+    "listed": true,
+    "unofficial": true,
+    "default_variant": "layers",
+    "default_tone": "taste",
+    "owner_x_user_id": null,
+    "claimed_at": null
+  },
+  "snapshots": [
+    {
+      "id": "snp_mckaywrigley_2025_06",
+      "as_of": "2025-06-25",
+      "is_current": false,
+      "source_kind": "curated",
+      "entries": [
+        {
+          "slot": "coding_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "weight_pct": 95,
+              "facets": {
+                "model": [
+                  {
+                    "tool": "claude-opus",
+                    "version": "4"
+                  }
+                ],
+                "harness": [
+                  {
+                    "tool": "claude-code"
+                  }
+                ],
+                "client": {
+                  "enum": "cli"
+                }
+              }
+            },
+            {
+              "role": "secondary",
+              "weight_pct": 5,
+              "facets": {
+                "harness": [
+                  {
+                    "tool": "cursor",
+                    "detail": "Tab"
+                  }
+                ],
+                "client": {
+                  "enum": "ide"
+                }
+              }
+            },
+            {
+              "role": "specific_tasks",
+              "note": "Run in parallel with Claude Code",
+              "facets": {
+                "harness": [
+                  {
+                    "tool": "gemini-cli"
+                  },
+                  {
+                    "tool": "codex"
+                  }
+                ],
+                "client": {
+                  "enum": "cli"
+                }
+              }
+            }
+          ],
+          "note": "Instructs the agents by voice",
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "1937978348862578846",
+              "url": "https://x.com/mckaywrigley/status/1937978348862578846",
+              "posted_on": "2025-06-25",
+              "stance": "first_person",
+              "note": "Runs Claude Code, Gemini CLI and Codex CLI side by side, steering them by voice"
+            },
+            {
+              "kind": "x_post",
+              "post_id": "1937983928771744240",
+              "url": "https://x.com/mckaywrigley/status/1937983928771744240",
+              "posted_on": "2025-06-25",
+              "stance": "first_person",
+              "note": "Rough split: Claude Code ~95%, Cursor tab ~5%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snp_mckaywrigley_2026_04",
+      "as_of": "2026-04-24",
+      "is_current": true,
+      "source_kind": "curated",
+      "entries": [
+        {
+          "slot": "coding_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "weight_pct": 80,
+              "facets": {
+                "model": [
+                  {
+                    "tool": "gpt"
+                  }
+                ],
+                "harness": [
+                  {
+                    "tool": "codex"
+                  }
+                ]
+              }
+            },
+            {
+              "role": "secondary",
+              "weight_pct": 20,
+              "facets": {
+                "harness": [
+                  {
+                    "tool": "claude-code"
+                  }
+                ],
+                "client": {
+                  "enum": "desktop_app"
+                }
+              }
+            },
+            {
+              "role": "specific_tasks",
+              "note": "Editor after uninstalling Cursor",
+              "facets": {
+                "harness": [
+                  {
+                    "tool": "vscode"
+                  }
+                ],
+                "client": {
+                  "enum": "ide"
+                }
+              }
+            }
+          ],
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "2047806060061507971",
+              "url": "https://x.com/mckaywrigley/status/2047806060061507971",
+              "posted_on": "2026-04-24",
+              "stance": "first_person",
+              "note": "Now ~80% GPT/Codex, ~20% Claude; dropped Cursor for VS Code; uses the Claude Code app"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

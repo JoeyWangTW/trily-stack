@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "fixtures": "tsx scripts/build-fixtures.ts"
+    "fixtures": "tsx scripts/build-fixtures.ts",
+    "seed:validate": "tsx scripts/seed/validate.ts"
   },
   "dependencies": {
     "html-to-image": "^1.11.13",

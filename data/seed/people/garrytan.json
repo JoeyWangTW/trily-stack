@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "stack": {
+    "id": "stk_garrytan",
+    "slug": "garrytan",
+    "owner": {
+      "type": "person",
+      "person_id": "per_garrytan"
+    },
+    "title": "Garry Tan's AI stack",
+    "listed": true,
+    "unofficial": true,
+    "default_variant": "layers",
+    "default_tone": "taste",
+    "owner_x_user_id": null,
+    "claimed_at": null
+  },
+  "snapshots": [
+    {
+      "id": "snp_garrytan_2026_09",
+      "as_of": "2026-09-23",
+      "is_current": true,
+      "source_kind": "curated",
+      "entries": [
+        {
+          "slot": "coding_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "note": "~100 PRs a week",
+              "facets": {
+                "harness": [
+                  {
+                    "tool": "claude-code",
+                    "detail": "with GStack"
+                  }
+                ]
+              }
+            },
+            {
+              "role": "secondary",
+              "note": "Code and plan review",
+              "facets": {
+                "harness": [
+                  {
+                    "tool": "codex",
+                    "detail": "inside GStack"
+                  }
+                ]
+              }
+            },
+            {
+              "role": "specific_tasks",
+              "facets": {
+                "harness": [
+                  {
+                    "tool": "capy",
+                    "detail": "with GStack/GBrain"
+                  }
+                ]
+              }
+            }
+          ],
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "2032014572396425569",
+              "url": "https://x.com/garrytan/status/2032014572396425569",
+              "posted_on": "2026-03-12",
+              "stance": "first_person",
+              "note": "Leaning on Claude Code hard, around 100 PRs a week"
+            },
+            {
+              "kind": "x_post",
+              "post_id": "2035897734725857764",
+              "url": "https://x.com/garrytan/status/2035897734725857764",
+              "posted_on": "2026-03-23",
+              "stance": "first_person",
+              "note": "Uses Codex for code and plan review inside GStack"
+            },
+            {
+              "kind": "x_post",
+              "post_id": "2102834280980459694",
+              "url": "https://x.com/garrytan/status/2102834280980459694",
+              "posted_on": "2026-09-23",
+              "stance": "first_person",
+              "note": "Using Capy together with GStack and GBrain"
+            },
+            {
+              "kind": "x_post",
+              "post_id": "2037181975963066523",
+              "url": "https://x.com/garrytan/status/2037181975963066523",
+              "posted_on": "2026-03-26",
+              "stance": "company_product",
+              "note": "Conductor worktrees plus his own open-source GStack and GBrain"
+            }
+          ]
+        },
+        {
+          "slot": "personal_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "agent": [
+                  {
+                    "tool": "openclaw"
+                  }
+                ]
+              }
+            },
+            {
+              "role": "secondary",
+              "facets": {
+                "agent": [
+                  {
+                    "tool": "hermes"
+                  }
+                ]
+              }
+            }
+          ],
+          "note": "Either agent, running on top of his wiki",
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "2061107324509618207",
+              "url": "https://x.com/garrytan/status/2061107324509618207",
+              "posted_on": "2026-05-31",
+              "stance": "first_person",
+              "note": "Personal agent (OpenClaw or Hermes) on top of his markdown wiki, ~350k files"
+            }
+          ]
+        },
+        {
+          "slot": "memory",
+          "rigs": [
+            {
+              "role": "primary",
+              "note": "~350k markdown files",
+              "facets": {
+                "methods": {
+                  "enums": [
+                    "self_built_wiki"
+                  ]
+                },
+                "tools": [
+                  {
+                    "tool": "gbrain"
+                  }
+                ]
+              }
+            }
+          ],
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "2061107324509618207",
+              "url": "https://x.com/garrytan/status/2061107324509618207",
+              "posted_on": "2026-05-31",
+              "stance": "first_person",
+              "note": "Personal agent (OpenClaw or Hermes) on top of his markdown wiki, ~350k files"
+            },
+            {
+              "kind": "x_post",
+              "post_id": "2102834280980459694",
+              "url": "https://x.com/garrytan/status/2102834280980459694",
+              "posted_on": "2026-09-23",
+              "stance": "first_person",
+              "note": "Using Capy together with GStack and GBrain"
+            },
+            {
+              "kind": "x_post",
+              "post_id": "2037181975963066523",
+              "url": "https://x.com/garrytan/status/2037181975963066523",
+              "posted_on": "2026-03-26",
+              "stance": "company_product",
+              "note": "Conductor worktrees plus his own open-source GStack and GBrain"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
