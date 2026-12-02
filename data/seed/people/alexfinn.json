@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.0",
+  "stack": {
+    "id": "stk_alexfinn",
+    "slug": "alexfinn",
+    "owner": {
+      "type": "person",
+      "person_id": "per_alexfinn"
+    },
+    "title": "Alex Finn's AI stack",
+    "listed": true,
+    "unofficial": true,
+    "default_variant": "layers",
+    "default_tone": "taste",
+    "owner_x_user_id": null,
+    "claimed_at": null
+  },
+  "snapshots": [
+    {
+      "id": "snp_alexfinn_2025_03",
+      "as_of": "2025-03-23",
+      "is_current": false,
+      "source_kind": "curated",
+      "entries": [
+        {
+          "slot": "coding_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "harness": [
+                  {
+                    "tool": "windsurf"
+                  }
+                ],
+                "client": {
+                  "enum": "ide"
+                }
+              }
+            }
+          ],
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "1903938833026347215",
+              "url": "https://x.com/AlexFinn/status/1903938833026347215",
+              "posted_on": "2025-03-23",
+              "stance": "first_person",
+              "note": "Windsurf for code, Manus as main agent; Claude as a coach and Grok for research"
+            }
+          ]
+        },
+        {
+          "slot": "personal_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "agent": [
+                  {
+                    "tool": "manus"
+                  }
+                ],
+                "runs_on": {
+                  "enum": "cloud_hosted"
+                }
+              }
+            }
+          ],
+          "note": "Also uses Claude as a coach and Grok for research (chat apps)",
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "1903938833026347215",
+              "url": "https://x.com/AlexFinn/status/1903938833026347215",
+              "posted_on": "2025-03-23",
+              "stance": "first_person",
+              "note": "Windsurf for code, Manus as main agent; Claude as a coach and Grok for research"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snp_alexfinn_2026_04",
+      "as_of": "2026-04-20",
+      "is_current": false,
+      "source_kind": "curated",
+      "entries": [
+        {
+          "slot": "coding_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "harness": [
+                  {
+                    "tool": "codex"
+                  }
+                ],
+                "client": {
+                  "enum": "cli"
+                }
+              }
+            }
+          ],
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "2046247337199333525",
+              "url": "https://x.com/AlexFinn/status/2046247337199333525",
+              "posted_on": "2026-04-20",
+              "stance": "first_person",
+              "note": "OpenClaw orchestrating on Opus 4.7, Codex CLI for code, local GLM 5.1 on a Mac Studio"
+            }
+          ]
+        },
+        {
+          "slot": "personal_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "note": "Orchestrator",
+              "facets": {
+                "agent": [
+                  {
+                    "tool": "openclaw"
+                  }
+                ],
+                "model": [
+                  {
+                    "tool": "claude-opus",
+                    "version": "4.7"
+                  }
+                ]
+              }
+            },
+            {
+              "role": "secondary",
+              "note": "Local model; runs Qwen 3.6 on weaker hardware",
+              "facets": {
+                "agent": [
+                  {
+                    "tool": "openclaw"
+                  }
+                ],
+                "runs_on": {
+                  "enum": "local_machine"
+                },
+                "device": [
+                  {
+                    "tool": "mac-studio"
+                  }
+                ],
+                "model": [
+                  {
+                    "tool": "glm",
+                    "version": "5.1"
+                  }
+                ]
+              }
+            }
+          ],
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "2046247337199333525",
+              "url": "https://x.com/AlexFinn/status/2046247337199333525",
+              "posted_on": "2026-04-20",
+              "stance": "first_person",
+              "note": "OpenClaw orchestrating on Opus 4.7, Codex CLI for code, local GLM 5.1 on a Mac Studio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snp_alexfinn_2026_10",
+      "as_of": "2026-10-12",
+      "is_current": true,
+      "source_kind": "curated",
+      "entries": [
+        {
+          "slot": "coding_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "harness": [
+                  {
+                    "tool": "claude-code"
+                  }
+                ]
+              }
+            }
+          ],
+          "confidence": "medium",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "2109475532580729170",
+              "url": "https://x.com/AlexFinn/status/2109475532580729170",
+              "posted_on": "2026-10-12",
+              "stance": "advice",
+              "note": "Recommended-tools list: Claude Code, ChatGPT Voice, Grok Bot, Hark, Hermes"
+            }
+          ]
+        },
+        {
+          "slot": "personal_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "agent": [
+                  {
+                    "tool": "grok-bot"
+                  }
+                ]
+              }
+            },
+            {
+              "role": "secondary",
+              "facets": {
+                "agent": [
+                  {
+                    "tool": "hark"
+                  }
+                ]
+              }
+            }
+          ],
+          "note": "List also names Hermes",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "2109475532580729170",
+              "url": "https://x.com/AlexFinn/status/2109475532580729170",
+              "posted_on": "2026-10-12",
+              "stance": "advice",
+              "note": "Recommended-tools list: Claude Code, ChatGPT Voice, Grok Bot, Hark, Hermes"
+            }
+          ]
+        },
+        {
+          "slot": "dictation",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "tool": [
+                  {
+                    "tool": "chatgpt-voice"
+                  }
+                ],
+                "mode": {
+                  "enum": "voice_chat"
+                }
+              }
+            }
+          ],
+          "confidence": "medium",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "2109475532580729170",
+              "url": "https://x.com/AlexFinn/status/2109475532580729170",
+              "posted_on": "2026-10-12",
+              "stance": "advice",
+              "note": "Recommended-tools list: Claude Code, ChatGPT Voice, Grok Bot, Hark, Hermes"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

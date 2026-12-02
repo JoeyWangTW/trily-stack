@@ -3,7 +3,10 @@
   "stack": {
     "id": "stk_karpathy",
     "slug": "karpathy",
-    "owner": { "type": "person", "person_id": "per_karpathy" },
+    "owner": {
+      "type": "person",
+      "person_id": "per_karpathy"
+    },
     "title": "Andrej Karpathy's AI stack",
     "listed": true,
     "unofficial": true,
@@ -14,6 +17,87 @@
   },
   "snapshots": [
     {
+      "id": "snp_karpathy_2025_02",
+      "as_of": "2025-02-27",
+      "is_current": false,
+      "source_kind": "curated",
+      "entries": [
+        {
+          "slot": "coding_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "model": [
+                  {
+                    "tool": "claude-sonnet"
+                  }
+                ],
+                "harness": [
+                  {
+                    "tool": "cursor",
+                    "detail": "Composer"
+                  }
+                ],
+                "client": {
+                  "enum": "ide"
+                }
+              }
+            }
+          ],
+          "note": "The original vibe coding setup: Composer + Sonnet, by voice",
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "1886192184808149383",
+              "url": "https://x.com/karpathy/status/1886192184808149383",
+              "posted_on": "2025-02-02",
+              "stance": "first_person",
+              "note": "Coins vibe coding: Cursor Composer with Claude Sonnet, talking to it via Superwhisper"
+            },
+            {
+              "kind": "x_post",
+              "post_id": "1895242932095209667",
+              "url": "https://x.com/karpathy/status/1895242932095209667",
+              "posted_on": "2025-02-27",
+              "stance": "first_person",
+              "note": "How-I-use-LLMs video covering ChatGPT, Claude, Cursor and NotebookLM"
+            }
+          ]
+        },
+        {
+          "slot": "dictation",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "tool": [
+                  {
+                    "tool": "superwhisper"
+                  }
+                ],
+                "mode": {
+                  "enum": "dictation"
+                }
+              }
+            }
+          ],
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "1886192184808149383",
+              "url": "https://x.com/karpathy/status/1886192184808149383",
+              "posted_on": "2025-02-02",
+              "stance": "first_person",
+              "note": "Coins vibe coding: Cursor Composer with Claude Sonnet, talking to it via Superwhisper"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "snp_karpathy_2025_08",
       "as_of": "2025-08-24",
       "is_current": false,
@@ -22,10 +106,50 @@
         {
           "slot": "coding_agent",
           "rigs": [
-            { "role": "primary", "facets": { "harness": [{ "tool": "cursor" }], "client": { "enum": "ide" } } },
-            { "role": "secondary", "facets": { "harness": [{ "tool": "claude-code" }, { "tool": "codex" }], "client": { "enum": "cli" } } },
-            { "role": "specific_tasks", "facets": { "model": [{ "tool": "gpt", "version": "5 Pro" }] } }
+            {
+              "role": "primary",
+              "facets": {
+                "harness": [
+                  {
+                    "tool": "cursor",
+                    "detail": "Tab complete"
+                  }
+                ],
+                "client": {
+                  "enum": "ide"
+                }
+              }
+            },
+            {
+              "role": "secondary",
+              "facets": {
+                "harness": [
+                  {
+                    "tool": "claude-code"
+                  },
+                  {
+                    "tool": "codex"
+                  }
+                ],
+                "client": {
+                  "enum": "cli"
+                }
+              }
+            },
+            {
+              "role": "specific_tasks",
+              "note": "Hardest bugs",
+              "facets": {
+                "model": [
+                  {
+                    "tool": "gpt",
+                    "version": "5 Pro"
+                  }
+                ]
+              }
+            }
           ],
+          "note": "Tab complete for most code, agents for big chunks, GPT-5 Pro for the nastiest bugs",
           "confidence": "high",
           "evidence": [
             {
@@ -35,13 +159,35 @@
               "posted_on": "2025-08-24",
               "stance": "first_person",
               "note": "His own LLM coding setup: tab completion first, agents for bigger features"
+            },
+            {
+              "kind": "x_post",
+              "post_id": "1929597620969951434",
+              "url": "https://x.com/karpathy/status/1929597620969951434",
+              "posted_on": "2025-06-02",
+              "stance": "first_person",
+              "note": "Picks a chat app per task: ChatGPT, Claude, Gemini, Grok, Perplexity (chat, not a coding rig)"
             }
           ]
         },
         {
           "slot": "dictation",
-          "rigs": [{ "role": "primary", "facets": { "tool": [{ "tool": "superwhisper" }] } }],
-          "confidence": "medium",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "tool": [
+                  {
+                    "tool": "superwhisper"
+                  }
+                ],
+                "mode": {
+                  "enum": "dictation"
+                }
+              }
+            }
+          ],
+          "confidence": "high",
           "carried_forward": true,
           "last_confirmed": "2025-02-02",
           "evidence": [
@@ -51,7 +197,7 @@
               "url": "https://x.com/karpathy/status/1886192184808149383",
               "posted_on": "2025-02-02",
               "stance": "first_person",
-              "note": "Mentions talking to his tools via Superwhisper"
+              "note": "Coins vibe coding: Cursor Composer with Claude Sonnet, talking to it via Superwhisper"
             }
           ]
         }
@@ -68,16 +214,27 @@
           "rigs": [
             {
               "role": "primary",
-              "weight_pct": null,
               "facets": {
-                "model": [{ "tool": "claude-opus", "version": "5.5", "detail": "Medium effort" }],
-                "harness": [{ "tool": "claude-code" }],
-                "client": { "enum": "desktop_app" }
+                "model": [
+                  {
+                    "tool": "claude-opus",
+                    "version": "5.5",
+                    "detail": "Medium effort"
+                  }
+                ],
+                "harness": [
+                  {
+                    "tool": "claude-code"
+                  }
+                ],
+                "client": {
+                  "enum": "desktop_app"
+                }
               }
             }
           ],
-          "confidence": "high",
           "note": "Default combo while building a weekend side project",
+          "confidence": "high",
           "evidence": [
             {
               "kind": "x_post",
@@ -86,13 +243,35 @@
               "posted_on": "2026-11-01",
               "stance": "first_person",
               "note": "Weekend side project, defaulting to Claude Code desktop + Opus"
+            },
+            {
+              "kind": "x_post",
+              "post_id": "2005067301511630926",
+              "url": "https://x.com/karpathy/status/2005067301511630926",
+              "posted_on": "2025-12-28",
+              "stance": "first_person",
+              "note": "Used Claude Code to wire up his home automation"
             }
           ]
         },
         {
           "slot": "dictation",
-          "rigs": [{ "role": "primary", "facets": { "tool": [{ "tool": "superwhisper" }] } }],
-          "confidence": "medium",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "tool": [
+                  {
+                    "tool": "superwhisper"
+                  }
+                ],
+                "mode": {
+                  "enum": "dictation"
+                }
+              }
+            }
+          ],
+          "confidence": "high",
           "carried_forward": true,
           "last_confirmed": "2025-02-02",
           "evidence": [
@@ -102,7 +281,7 @@
               "url": "https://x.com/karpathy/status/1886192184808149383",
               "posted_on": "2025-02-02",
               "stance": "first_person",
-              "note": "Mentions talking to his tools via Superwhisper"
+              "note": "Coins vibe coding: Cursor Composer with Claude Sonnet, talking to it via Superwhisper"
             }
           ]
         }

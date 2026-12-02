@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "stack": {
+    "id": "stk_rileybrown",
+    "slug": "rileybrown",
+    "owner": {
+      "type": "person",
+      "person_id": "per_rileybrown"
+    },
+    "title": "Riley Brown's AI stack",
+    "listed": true,
+    "unofficial": true,
+    "default_variant": "layers",
+    "default_tone": "taste",
+    "owner_x_user_id": null,
+    "claimed_at": null
+  },
+  "snapshots": [
+    {
+      "id": "snp_rileybrown_2025_02",
+      "as_of": "2025-02-26",
+      "is_current": false,
+      "source_kind": "curated",
+      "entries": [
+        {
+          "slot": "coding_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "harness": [
+                  {
+                    "tool": "cursor"
+                  },
+                  {
+                    "tool": "windsurf"
+                  }
+                ],
+                "client": {
+                  "enum": "ide"
+                }
+              }
+            },
+            {
+              "role": "secondary",
+              "note": "UI generation",
+              "facets": {
+                "harness": [
+                  {
+                    "tool": "v0"
+                  }
+                ],
+                "client": {
+                  "enum": "web"
+                }
+              }
+            }
+          ],
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "1894817611646472618",
+              "url": "https://x.com/rileybrown/status/1894817611646472618",
+              "posted_on": "2025-02-26",
+              "stance": "first_person",
+              "note": "Shares his build setup: Cursor, Windsurf and v0, dictating with Wispr Flow"
+            }
+          ]
+        },
+        {
+          "slot": "dictation",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "tool": [
+                  {
+                    "tool": "wispr-flow"
+                  }
+                ],
+                "mode": {
+                  "enum": "dictation"
+                }
+              }
+            }
+          ],
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "1894817611646472618",
+              "url": "https://x.com/rileybrown/status/1894817611646472618",
+              "posted_on": "2025-02-26",
+              "stance": "first_person",
+              "note": "Shares his build setup: Cursor, Windsurf and v0, dictating with Wispr Flow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snp_rileybrown_2026_10",
+      "as_of": "2026-10-21",
+      "is_current": true,
+      "source_kind": "curated",
+      "entries": [
+        {
+          "slot": "coding_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "note": "At the desk",
+              "facets": {
+                "harness": [
+                  {
+                    "tool": "claude-code"
+                  }
+                ]
+              }
+            },
+            {
+              "role": "secondary",
+              "note": "Driven by voice through dot, ~45 min each morning",
+              "facets": {
+                "harness": [
+                  {
+                    "tool": "codex"
+                  }
+                ]
+              }
+            }
+          ],
+          "note": "Both agents lean on a Grok Bot skill for X tasks",
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "2112900648437989668",
+              "url": "https://x.com/rileybrown/status/2112900648437989668",
+              "posted_on": "2026-10-21",
+              "stance": "first_person",
+              "note": "Morning voice sessions driving Codex through dot on earbuds; Claude Code at his desk"
+            }
+          ]
+        },
+        {
+          "slot": "personal_agent",
+          "rigs": [
+            {
+              "role": "primary",
+              "note": "Voice front end that drives Codex",
+              "facets": {
+                "agent": [
+                  {
+                    "tool": "dot"
+                  }
+                ]
+              }
+            }
+          ],
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "2112900648437989668",
+              "url": "https://x.com/rileybrown/status/2112900648437989668",
+              "posted_on": "2026-10-21",
+              "stance": "first_person",
+              "note": "Morning voice sessions driving Codex through dot on earbuds; Claude Code at his desk"
+            }
+          ]
+        },
+        {
+          "slot": "dictation",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "tool": [
+                  {
+                    "custom_name": "dot voice"
+                  }
+                ],
+                "mode": {
+                  "enum": "voice_chat"
+                },
+                "input_device": {
+                  "text": "Earbuds"
+                }
+              }
+            }
+          ],
+          "confidence": "high",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "2112900648437989668",
+              "url": "https://x.com/rileybrown/status/2112900648437989668",
+              "posted_on": "2026-10-21",
+              "stance": "first_person",
+              "note": "Morning voice sessions driving Codex through dot on earbuds; Claude Code at his desk"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

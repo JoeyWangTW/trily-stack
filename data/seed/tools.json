@@ -448,6 +448,50 @@
       "logo_url": null,
       "homepage": null,
       "verified": false
+    },
+    {
+      "id": "v0",
+      "name": "v0",
+      "kinds": [
+        "harness"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "vscode",
+      "name": "VS Code",
+      "kinds": [
+        "harness"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "capy",
+      "name": "Capy",
+      "kinds": [
+        "harness"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
+    },
+    {
+      "id": "gbrain",
+      "name": "GBrain",
+      "kinds": [
+        "memory_tool"
+      ],
+      "trend": "steady",
+      "logo_url": null,
+      "homepage": null,
+      "verified": false
     }
   ]
 }

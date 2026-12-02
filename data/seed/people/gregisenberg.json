@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "stack": {
+    "id": "stk_gregisenberg",
+    "slug": "gregisenberg",
+    "owner": {
+      "type": "person",
+      "person_id": "per_gregisenberg"
+    },
+    "title": "Greg Isenberg's AI stack",
+    "listed": true,
+    "unofficial": true,
+    "default_variant": "layers",
+    "default_tone": "meme",
+    "owner_x_user_id": null,
+    "claimed_at": null
+  },
+  "snapshots": [
+    {
+      "id": "snp_gregisenberg_2026_11",
+      "as_of": "2026-11-13",
+      "is_current": true,
+      "source_kind": "curated",
+      "entries": [
+        {
+          "slot": "dictation",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "tool": [
+                  {
+                    "tool": "wispr-flow"
+                  }
+                ],
+                "mode": {
+                  "enum": "dictation"
+                }
+              }
+            }
+          ],
+          "confidence": "medium",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "2121331227009364340",
+              "url": "https://x.com/gregisenberg/status/2121331227009364340",
+              "posted_on": "2026-11-13",
+              "stance": "advice",
+              "note": "Recommended agent workflow: Obsidian, claude-mem or mem0, CLAUDE.md/AGENTS.md, Wispr Flow, Granola"
+            }
+          ]
+        },
+        {
+          "slot": "memory",
+          "rigs": [
+            {
+              "role": "primary",
+              "facets": {
+                "methods": {
+                  "enums": [
+                    "notes_vault",
+                    "instruction_files",
+                    "mcp_memory_service"
+                  ]
+                },
+                "tools": [
+                  {
+                    "tool": "obsidian"
+                  },
+                  {
+                    "tool": "claude-mem"
+                  },
+                  {
+                    "tool": "mem0"
+                  },
+                  {
+                    "tool": "granola",
+                    "detail": "Meetings"
+                  }
+                ]
+              }
+            }
+          ],
+          "note": "Pitched as a recommended workflow; claude-mem or mem0, not both",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "kind": "x_post",
+              "post_id": "2121331227009364340",
+              "url": "https://x.com/gregisenberg/status/2121331227009364340",
+              "posted_on": "2026-11-13",
+              "stance": "advice",
+              "note": "Recommended agent workflow: Obsidian, claude-mem or mem0, CLAUDE.md/AGENTS.md, Wispr Flow, Granola"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
