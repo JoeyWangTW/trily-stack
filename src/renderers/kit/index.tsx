@@ -1,41 +1,30 @@
-// WP-C3 owns this folder. STUB: replace both designs. Must stay Satori-compatible.
-import type { Renderer, RendererProps } from "@/core/types";
+// WP-C3: the "kit" renderer. A plastic model kit runner: one runner per slot, every tool a numbered part.
+// taste and meme are separate designs (taste.tsx, meme.tsx) built from the same Satori-safe parts (parts.tsx).
+import type { Renderer, StackView } from "@/core/types";
 import { brand } from "@/config/brand";
-import { Col, PoweredBy, Row, ToolBadge, frameStyle, ownerLine, stackLink, toolParts } from "../shared";
+import { stackLink } from "../shared";
+import { GRADES, buildRunners, gradeIndex, truncate, verDate } from "./model";
+import { KitTaste } from "./taste";
+import { KitMeme, MEME_GRADES } from "./meme";
 
-function KitTaste({ view, format }: RendererProps) {
-  return (
-    <div style={frameStyle(format, { background: "#0f1115", color: "#f5f5f5", padding: 48, fontFamily: "Helvetica, Arial, sans-serif" })}>
-      <div style={{ display: "flex", fontSize: 36, fontWeight: 700 }}>{view.title}</div>
-      <div style={{ display: "flex", fontSize: 18, color: "#9aa", marginBottom: 24 }}>{ownerLine(view)}</div>
-      <Row style={{ flexWrap: "wrap", flexGrow: 1, alignItems: "flex-start", alignContent: "flex-start" }}>
-        {toolParts(view).map((p) => (
-          <Col key={p.label} style={{ alignItems: "center", width: 150, marginRight: 16, marginBottom: 16 }}>
-            <ToolBadge tool={p.tool} name={p.label} size={72} />
-            <div style={{ display: "flex", fontSize: 16, marginTop: 8, textAlign: "center" }}>{p.label}</div>
-          </Col>
-        ))}
-      </Row>
-      <PoweredBy color="#9aa" />
-    </div>
-  );
+function whose(view: StackView): string {
+  return view.owner.kind === "person" ? `${truncate(view.owner.display_name, 40)}'s AI stack` : "My AI stack";
 }
 
-function KitMeme({ view, format }: RendererProps) {
-  return (
-    <div style={frameStyle(format, { background: "#fff", color: "#000", padding: 32, fontFamily: "Arial, sans-serif" })}>
-      <div style={{ display: "flex", fontSize: 48, fontWeight: 900 }}>{`${view.owner.display_name} starter pack`}</div>
-      <Row style={{ flexWrap: "wrap", flexGrow: 1, alignItems: "flex-start", alignContent: "flex-start", marginTop: 16 }}>
-        {toolParts(view).map((p) => (
-          <Col key={p.label} style={{ alignItems: "center", width: 180, padding: 8, margin: 6, border: "2px solid #000" }}>
-            <ToolBadge tool={p.tool} name={p.label} size={88} radius={0} />
-            <div style={{ display: "flex", fontSize: 18, fontWeight: 700, marginTop: 6, textAlign: "center" }}>{p.label}</div>
-          </Col>
-        ))}
-      </Row>
-      <PoweredBy color="#000" />
-    </div>
-  );
+function tasteCopy(view: StackView): string {
+  const runners = buildRunners(view);
+  const g = GRADES[gradeIndex(view, runners)];
+  const parts = runners.flatMap((r) => r.parts);
+  const named = parts.slice(0, 4).map((p) => truncate(p.version ? `${p.name} ${p.version}` : p.name, 28));
+  const more = parts.length > named.length ? ` and ${parts.length - named.length} more parts` : "";
+  return `${whose(view)} as a ${g.name} (${g.code}) model kit, Ver. ${verDate(view.as_of)}: ${named.join(", ")}${more}. ${brand.poweredBy}\n${stackLink(view)}`;
+}
+
+function memeCopy(view: StackView): string {
+  const runners = buildRunners(view);
+  const g = MEME_GRADES[gradeIndex(view, runners)];
+  const n = runners.reduce((a, r) => a + r.parts.length, 0);
+  return `${whose(view)}, now a ${n}-part ${g.code} (${g.name}) model kit. Some assembly required. Batteries (tokens) not included. ${brand.poweredBy}\n${stackLink(view)}`;
 }
 
 export const kit: Renderer = {
@@ -43,8 +32,5 @@ export const kit: Renderer = {
   name: "Kit",
   formats: ["page", "og", "banner"],
   components: { taste: KitTaste, meme: KitMeme },
-  shareCopy: {
-    taste: (v) => `My AI kit as of ${v.as_of}: ${toolParts(v).slice(0, 5).map((p) => p.label).join(", ")}. ${brand.poweredBy}\n${stackLink(v)}`,
-    meme: (v) => `${v.owner.display_name} starter pack, now in stock. ${brand.poweredBy}\n${stackLink(v)}`,
-  },
+  shareCopy: { taste: tasteCopy, meme: memeCopy },
 };
