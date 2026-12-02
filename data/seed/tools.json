@@ -8,8 +8,8 @@
         "model"
       ],
       "trend": "rising",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/claude-opus.png",
+      "homepage": "https://www.anthropic.com/claude/opus",
       "verified": false
     },
     {
@@ -19,8 +19,8 @@
         "model"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/claude-sonnet.png",
+      "homepage": "https://www.anthropic.com/claude/sonnet",
       "verified": false
     },
     {
@@ -30,8 +30,8 @@
         "model"
       ],
       "trend": "rising",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/gpt.png",
+      "homepage": "https://openai.com",
       "verified": false
     },
     {
@@ -41,8 +41,8 @@
         "model"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/gemini.png",
+      "homepage": "https://gemini.google.com",
       "verified": false
     },
     {
@@ -52,8 +52,8 @@
         "model"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/grok.png",
+      "homepage": "https://x.ai",
       "verified": false
     },
     {
@@ -63,8 +63,8 @@
         "model"
       ],
       "trend": "rising",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/kimi.png",
+      "homepage": "https://www.kimi.com",
       "verified": false
     },
     {
@@ -74,8 +74,8 @@
         "model"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/deepseek.png",
+      "homepage": "https://www.deepseek.com",
       "verified": false
     },
     {
@@ -85,8 +85,8 @@
         "model"
       ],
       "trend": "rising",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/glm.png",
+      "homepage": "https://z.ai",
       "verified": false
     },
     {
@@ -96,8 +96,8 @@
         "model"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/qwen.png",
+      "homepage": "https://qwen.ai",
       "verified": false
     },
     {
@@ -108,8 +108,8 @@
         "personal_agent"
       ],
       "trend": "rising",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/claude-code.png",
+      "homepage": "https://claude.com/product/claude-code",
       "verified": false
     },
     {
@@ -120,8 +120,8 @@
         "personal_agent"
       ],
       "trend": "rising",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/codex.png",
+      "homepage": "https://openai.com/codex",
       "verified": false
     },
     {
@@ -131,8 +131,8 @@
         "harness"
       ],
       "trend": "declining",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/cursor.png",
+      "homepage": "https://cursor.com",
       "verified": false
     },
     {
@@ -142,8 +142,8 @@
         "harness"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/opencode.png",
+      "homepage": "https://opencode.ai",
       "verified": false
     },
     {
@@ -153,8 +153,8 @@
         "harness"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/gemini-cli.png",
+      "homepage": "https://geminicli.com",
       "verified": false
     },
     {
@@ -164,8 +164,8 @@
         "harness"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/t3-code.png",
+      "homepage": "https://t3.codes",
       "verified": false
     },
     {
@@ -175,8 +175,8 @@
         "harness"
       ],
       "trend": "declining",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/windsurf.png",
+      "homepage": "https://windsurf.com",
       "verified": false
     },
     {
@@ -186,8 +186,8 @@
         "harness"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/github-copilot.png",
+      "homepage": "https://github.com/features/copilot",
       "verified": false
     },
     {
@@ -197,8 +197,8 @@
         "harness"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/antigravity.png",
+      "homepage": "https://antigravity.google",
       "verified": false
     },
     {
@@ -208,8 +208,8 @@
         "harness"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/pi.png",
+      "homepage": "https://pi.dev",
       "verified": false
     },
     {
@@ -220,8 +220,8 @@
         "personal_agent"
       ],
       "trend": "rising",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/hermes.png",
+      "homepage": "https://hermes-agent.nousresearch.com",
       "verified": false
     },
     {
@@ -231,8 +231,8 @@
         "personal_agent"
       ],
       "trend": "rising",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/grok-bot.png",
+      "homepage": "https://grok.com",
       "verified": false
     },
     {
@@ -242,8 +242,8 @@
         "personal_agent"
       ],
       "trend": "rising",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/openclaw.png",
+      "homepage": "https://openclaw.ai",
       "verified": false
     },
     {
@@ -254,8 +254,8 @@
         "dictation"
       ],
       "trend": "rising",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/dot.png",
+      "homepage": "https://new.computer",
       "verified": false
     },
     {
@@ -265,8 +265,8 @@
         "personal_agent"
       ],
       "trend": "rising",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/manus.png",
+      "homepage": "https://manus.im",
       "verified": false
     },
     {
@@ -276,8 +276,8 @@
         "personal_agent"
       ],
       "trend": "rising",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/hark.png",
+      "homepage": "https://hark.com",
       "verified": false
     },
     {
@@ -287,8 +287,8 @@
         "device"
       ],
       "trend": "rising",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/mac-mini.png",
+      "homepage": "https://www.apple.com/mac-mini/",
       "verified": false
     },
     {
@@ -298,8 +298,8 @@
         "device"
       ],
       "trend": "rising",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/mac-studio.png",
+      "homepage": "https://www.apple.com/mac-studio/",
       "verified": false
     },
     {
@@ -309,8 +309,8 @@
         "device"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/macbook.png",
+      "homepage": "https://www.apple.com/macbook-pro/",
       "verified": false
     },
     {
@@ -320,8 +320,8 @@
         "device"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/vps.png",
+      "homepage": "https://www.hetzner.com",
       "verified": false,
       "aliases": [
         "Hetzner",
@@ -336,8 +336,8 @@
         "dictation"
       ],
       "trend": "rising",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/wispr-flow.png",
+      "homepage": "https://wisprflow.ai",
       "verified": false
     },
     {
@@ -347,8 +347,8 @@
         "dictation"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/superwhisper.png",
+      "homepage": "https://superwhisper.com",
       "verified": false
     },
     {
@@ -358,8 +358,8 @@
         "dictation"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/chatgpt-voice.png",
+      "homepage": "https://chatgpt.com",
       "verified": false
     },
     {
@@ -369,8 +369,8 @@
         "dictation"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/apple-dictation.png",
+      "homepage": "https://support.apple.com/guide/mac-help/use-dictation-mh40584/mac",
       "verified": false
     },
     {
@@ -380,8 +380,8 @@
         "memory_tool"
       ],
       "trend": "rising",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/obsidian.png",
+      "homepage": "https://obsidian.md",
       "verified": false
     },
     {
@@ -391,8 +391,8 @@
         "memory_tool"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/notion.png",
+      "homepage": "https://www.notion.com",
       "verified": false
     },
     {
@@ -402,8 +402,8 @@
         "memory_tool"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/notebooklm.png",
+      "homepage": "https://notebooklm.google.com",
       "verified": false
     },
     {
@@ -413,8 +413,8 @@
         "memory_tool"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/claude-mem.png",
+      "homepage": "https://claude-mem.ai",
       "verified": false
     },
     {
@@ -424,8 +424,8 @@
         "memory_tool"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/mem0.png",
+      "homepage": "https://mem0.ai",
       "verified": false
     },
     {
@@ -435,8 +435,8 @@
         "memory_tool"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/honcho.png",
+      "homepage": "https://honcho.dev",
       "verified": false
     },
     {
@@ -446,8 +446,8 @@
         "memory_tool"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/granola.png",
+      "homepage": "https://www.granola.ai",
       "verified": false
     },
     {
@@ -457,8 +457,8 @@
         "harness"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/v0.png",
+      "homepage": "https://v0.app",
       "verified": false
     },
     {
@@ -468,8 +468,8 @@
         "harness"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/vscode.png",
+      "homepage": "https://code.visualstudio.com",
       "verified": false
     },
     {
@@ -479,8 +479,8 @@
         "harness"
       ],
       "trend": "steady",
-      "logo_url": null,
-      "homepage": null,
+      "logo_url": "logos/capy.png",
+      "homepage": "https://capy.ai",
       "verified": false
     },
     {

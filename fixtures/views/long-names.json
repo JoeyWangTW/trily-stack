@@ -54,7 +54,7 @@
               "tool": {
                 "id": "claude-sonnet",
                 "name": "Claude Sonnet",
-                "logo_url": null,
+                "logo_url": "logos/claude-sonnet.png",
                 "kind": "model",
                 "trend": "steady"
               }
@@ -65,7 +65,7 @@
               "tool": {
                 "id": "github-copilot",
                 "name": "GitHub Copilot",
-                "logo_url": null,
+                "logo_url": "logos/github-copilot.png",
                 "kind": "harness",
                 "trend": "steady"
               }
@@ -156,5 +156,5 @@
     "filled_slots": 3,
     "tool_count": 7
   },
-  "rev": "e4a120acdaafc13e"
+  "rev": "a9e2fe3ed88901fd"
 }

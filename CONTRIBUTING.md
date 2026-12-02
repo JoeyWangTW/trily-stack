@@ -35,7 +35,7 @@ Each work package owns its folders. Don't edit someone else's folder; open an is
 - Inline styles only. No CSS grid, no className, no external CSS.
 - `taste` and `meme` are two separately designed components, not a tone prop.
 - Support each format you list: `page` (1080 wide), `og` (1200×630), `banner` (1500×500). Use `frameStyle(format)` from `renderers/shared`.
-- Logos: `logo_url` is null for now; use `ToolBadge` (letter badge fallback). Don't hotlink.
+- Logos: committed PNGs in `public/logos/` (`pnpm logos:fetch`); use `ToolBadge` / `ItemLogo` (letter badge fallback). Don't hotlink.
 - `src/renderers/renderers.test.ts` checks these rules against every fixture; keep it green.
 - `/lab` shows every renderer × tone × fixture with a format switch and PNG download.
 

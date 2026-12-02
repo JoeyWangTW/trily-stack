@@ -2,7 +2,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { RendererProps, StackView } from "@/core/types";
 import { brand } from "@/config/brand";
-import { PoweredBy, ROLE_LABEL, frameStyle } from "../shared";
+import { PoweredBy, ROLE_LABEL, STALE_NOTE, STALE_STYLE, ToolBadge, frameStyle, itemsLabel } from "../shared";
 import { allotRigs, buildGhost, buildLayers, fitRow, fitText, thickness, truncate, type Chip, type Ghost, type Layer } from "./model";
 
 const INK = "#161616";
@@ -18,12 +18,9 @@ const FONT = "'Helvetica Neue', Helvetica, Inter, Arial, sans-serif";
 const GLYPH_THIN = 0.5;
 const ROLE_SHORT: Record<string, string> = { primary: "Primary", secondary: "Second", specific_tasks: "Tasks" };
 
-/** Greyscale mark: the logo if we have one, else a drawn letter badge. */
+/** Mark: the tool's logo if we have one, else a thin outlined letter. */
 function Mark({ chip, size }: { chip: Chip; size: number }) {
-  if (chip.tool?.logo_url) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={chip.tool.logo_url} width={size} height={size} alt="" style={{ width: size, height: size, borderRadius: size / 4, opacity: 0.75 }} />;
-  }
+  if (chip.tool?.logo_url) return <ToolBadge tool={chip.tool} name={chip.label} size={size} radius={Math.round(size / 4)} />;
   const letter = (chip.label.trim()[0] ?? "?").toUpperCase();
   return (
     <div
@@ -48,9 +45,10 @@ function Mark({ chip, size }: { chip: Chip; size: number }) {
 
 function ChipView({ chip, font, badge, maxChars, style }: { chip: Chip; font: number; badge: number; maxChars: number; style?: CSSProperties }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", ...style }}>
+    <div style={{ display: "flex", alignItems: "center", ...style, ...(chip.stale ? STALE_STYLE : {}) }}>
       <Mark chip={chip} size={badge} />
       <div style={{ display: "flex", marginLeft: 8, fontSize: font, fontWeight: 300, color: INK, whiteSpace: "nowrap" }}>{truncate(chip.label, maxChars)}</div>
+      {chip.stale ? <div style={{ display: "flex", marginLeft: 6, fontSize: Math.max(10, Math.round(font * 0.6)), color: MUTED, letterSpacing: 0.5, whiteSpace: "nowrap" }}>{STALE_NOTE}</div> : null}
     </div>
   );
 }
@@ -214,7 +212,7 @@ function TastePage({ view, format }: RendererProps) {
         )}
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 48, paddingTop: 20, borderTop: `1px solid ${LINE}` }}>
-        <div style={{ display: "flex", fontSize: 13, color: MUTED, letterSpacing: 1 }}>{`${view.stats.tool_count} tools · ${layers.length} ${layers.length === 1 ? "layer" : "layers"}`}</div>
+        <div style={{ display: "flex", fontSize: 13, color: MUTED, letterSpacing: 1 }}>{`${itemsLabel(view)} · ${layers.length} ${layers.length === 1 ? "layer" : "layers"}`}</div>
         <PoweredBy color={MUTED} size={13} />
       </div>
     </div>

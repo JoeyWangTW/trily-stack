@@ -1,13 +1,14 @@
 // "AI Facts" — taste. A faithful Nutrition Facts panel: one typeface, black on white, hairlines and slabs.
 import type { CSSProperties } from "react";
-import type { RendererProps, StackView } from "@/core/types";
+import type { PartView, RendererProps, StackView } from "@/core/types";
 import { brand } from "@/config/brand";
-import { Col, PoweredBy, Row, ToolBadge, frameStyle } from "../shared";
+import { Col, ItemLogo, PoweredBy, Row, STALE_NOTE, STALE_STYLE, frameStyle, isStalePart } from "../shared";
 import {
   ROLE_TASTE,
   clip,
   footnote,
-  ingredients,
+  ingredientParts,
+  items,
   money,
   prettyDate,
   slotBlocks,
@@ -35,6 +36,24 @@ function T({ children, style }: { children: string; style?: CSSProperties }) {
 
 function ownerName(view: StackView, max = 40) {
   return clip(view.owner.display_name, max);
+}
+
+/** INGREDIENTS: a wrapped list of [logo + name] pairs, comma-separated like the real thing. Stale items are faded. */
+function Ingredients({ parts, size, logo, max, gapY = 6 }: { parts: PartView[]; size: number; logo: number; max: number; gapY?: number }) {
+  const anyStale = parts.some(isStalePart);
+  return (
+    <div style={{ display: "flex", flexDirection: "row", flexWrap: "wrap", alignItems: "center", fontSize: size, lineHeight: 1.3 }}>
+      <T style={{ fontWeight: 800, marginRight: 8, marginBottom: gapY }}>INGREDIENTS:</T>
+      {parts.length === 0 ? <T style={{ marginBottom: gapY }}>None declared.</T> : null}
+      {parts.map((p, i) => (
+        <Row key={p.label} style={{ marginRight: 10, marginBottom: gapY, flexShrink: 0, ...(isStalePart(p) ? STALE_STYLE : {}) }}>
+          <ItemLogo part={p} size={logo} radius={Math.round(logo / 5)} />
+          <T style={{ marginLeft: 5 }}>{`${clip(p.label, max)}${isStalePart(p) ? "†" : ""}${i < parts.length - 1 ? "," : "."}`}</T>
+        </Row>
+      ))}
+      {anyStale ? <T style={{ color: MUTED, fontSize: Math.round(size * 0.85), marginBottom: gapY }}>{`† ${STALE_NOTE}`}</T> : null}
+    </div>
+  );
 }
 
 // ---------------- page ----------------
@@ -75,7 +94,11 @@ function SlotRows({ slot }: { slot: SlotBlock }) {
                 <Row style={{ padding: `5px 0 5px ${facetIndent}px`, alignItems: "flex-start" }}>
                   <T style={{ fontSize: 21, width: 150, flexShrink: 0, color: INK }}>{f.label}</T>
                   <div style={{ display: "flex", fontSize: 21, fontWeight: 700, flexGrow: 1, flexWrap: "wrap", lineHeight: 1.3 }}>
-                    {f.parts.map((p) => clip(p.label, 36)).join(", ")}
+                    {f.parts.map((p, i) => (
+                      <div key={p.label} style={{ display: "flex", marginRight: 6, ...(isStalePart(p) ? STALE_STYLE : {}) }}>
+                        {`${clip(p.label, 36)}${isStalePart(p) ? "†" : ""}${i < f.parts.length - 1 ? "," : ""}`}
+                      </div>
+                    ))}
                   </div>
                 </Row>
               </Col>
@@ -136,7 +159,7 @@ function TastePage({ view }: { view: StackView }) {
           ))}
           <Rule h={16} />
           <Row style={{ justifyContent: "space-between", padding: "8px 0" }}>
-            <T style={{ fontSize: 22 }}>{`Tools ${view.stats.tool_count}`}</T>
+            <T style={{ fontSize: 22 }}>{`${items(view).noun.replace(/^./, (c) => c.toUpperCase())} ${items(view).n}`}</T>
             <T style={{ fontSize: 22 }}>•</T>
             <T style={{ fontSize: 22 }}>{`Categories ${view.stats.filled_slots}`}</T>
             <T style={{ fontSize: 22 }}>•</T>
@@ -148,8 +171,8 @@ function TastePage({ view }: { view: StackView }) {
           </div>
         </Col>
 
-        <div style={{ display: "flex", fontSize: 18, lineHeight: 1.45, marginTop: 18, flexWrap: "wrap" }}>
-          {`INGREDIENTS: ${ingredients(view) || "None declared"}.`}
+        <div style={{ display: "flex", marginTop: 18 }}>
+          <Ingredients parts={ingredientParts(view)} size={18} logo={20} max={32} />
         </div>
 
         <Row style={{ justifyContent: "space-between", marginTop: 28 }}>
@@ -162,6 +185,24 @@ function TastePage({ view }: { view: StackView }) {
 }
 
 // ---------------- og 1200x630 ----------------
+
+/** One line of [logo + name] ingredients that fits the right column; the rest becomes "+N". */
+function OgIngredients({ view }: { view: StackView }) {
+  const fit = fitLabels(ingredientParts(view), 46, 16);
+  return (
+    <Row style={{ marginTop: 10, fontSize: 16, overflow: "hidden" }}>
+      <T style={{ fontWeight: 800, marginRight: 8 }}>INGREDIENTS:</T>
+      {fit.shown.length === 0 ? <T>None declared</T> : null}
+      {fit.shown.map((p) => (
+        <Row key={p.label} style={{ marginRight: 10, flexShrink: 0, ...(isStalePart(p) ? STALE_STYLE : {}) }}>
+          <ItemLogo part={p} size={16} radius={3} />
+          <T style={{ marginLeft: 4 }}>{p.text}</T>
+        </Row>
+      ))}
+      {fit.hidden > 0 ? <T style={{ color: MUTED }}>{`+${fit.hidden}`}</T> : null}
+    </Row>
+  );
+}
 
 function TasteOg({ view }: { view: StackView }) {
   const cost = totalCost(view);
@@ -193,8 +234,8 @@ function TasteOg({ view }: { view: StackView }) {
           ) : (
             <Col>
               <Row style={{ justifyContent: "space-between", alignItems: "flex-end", paddingTop: 6 }}>
-                <T style={{ fontSize: 44, fontWeight: 900, lineHeight: 1 }}>Tools</T>
-                <T style={{ fontSize: 50, fontWeight: 900, lineHeight: 1 }}>{String(view.stats.tool_count)}</T>
+                <T style={{ fontSize: 44, fontWeight: 900, lineHeight: 1 }}>{items(view).noun.startsWith("tool") ? "Tools" : "Items"}</T>
+                <T style={{ fontSize: 50, fontWeight: 900, lineHeight: 1 }}>{String(items(view).n)}</T>
               </Row>
               <div style={{ display: "flex", height: 8 }} />
               <Rule h={6} />
@@ -239,9 +280,9 @@ function TasteOg({ view }: { view: StackView }) {
                       <Col key={f.facet}>
                         <Rule indent={28} />
                         <Row style={{ padding: "7px 0 7px 28px" }}>
-                          {f.parts[0]?.tool ? <ToolBadge tool={f.parts[0].tool} name={f.parts[0].label} size={28} radius={4} /> : <div style={{ display: "flex", width: 28 }} />}
+                          {f.parts[0] ? <ItemLogo part={f.parts[0]} size={28} radius={4} /> : <div style={{ display: "flex", width: 28 }} />}
                           <T style={{ fontSize: 22, width: 130, marginLeft: 12, flexShrink: 0 }}>{f.label}</T>
-                          <T style={{ fontSize: 22, fontWeight: 700 }}>{clip(f.parts.map((p) => p.label).join(", "), 30)}</T>
+                          <T style={{ fontSize: 22, fontWeight: 700, ...(f.parts.every(isStalePart) ? STALE_STYLE : {}) }}>{clip(f.parts.map((p) => p.label).join(", "), 30)}</T>
                         </Row>
                       </Col>
                     ))}
@@ -271,20 +312,20 @@ function TasteOg({ view }: { view: StackView }) {
                     </Row>
                     <Row style={{ paddingTop: 8, paddingBottom: 8, overflow: "hidden" }}>
                       {fit.shown.map((p) => (
-                        <Row key={p.label} style={{ marginRight: 18, flexShrink: 0 }}>
-                          <ToolBadge tool={p.tool} name={p.label} size={dense ? 26 : 30} radius={4} />
+                        <Row key={p.label} style={{ marginRight: 18, flexShrink: 0, ...(isStalePart(p) ? STALE_STYLE : {}) }}>
+                          <ItemLogo part={p} size={dense ? 26 : 30} radius={4} />
                           <T style={{ fontSize: dense ? 21 : 23, marginLeft: 8 }}>{p.text}</T>
                         </Row>
                       ))}
                       {fit.hidden > 0 ? <T style={{ fontSize: 21, color: MUTED }}>{`+${fit.hidden}`}</T> : null}
-                      {tools.length === 0 ? <T style={{ fontSize: 21, color: MUTED }}>No tools listed</T> : null}
+                      {tools.length === 0 ? <T style={{ fontSize: 21, color: MUTED }}>Nothing listed</T> : null}
                     </Row>
                   </Col>
                 );
               })}
           {roomy ? <div style={{ display: "flex", flexGrow: 1 }} /> : null}
           <Rule h={6} />
-          <T style={{ fontSize: 16, marginTop: 10 }}>{clip(`INGREDIENTS: ${ingredients(view) || "None declared"}`, 72)}</T>
+          <OgIngredients view={view} />
         </Col>
       </Row>
     </div>
@@ -330,8 +371,8 @@ function TasteBanner({ view }: { view: StackView }) {
               <T style={{ fontSize: 24, fontWeight: 900 }}>1 builder</T>
             </Col>
             <Col style={{ alignItems: "flex-end" }}>
-              <T style={{ fontSize: 15, fontWeight: 800 }}>{cost != null ? "Calories / mo" : "Tools"}</T>
-              <T style={{ fontSize: 24, fontWeight: 900 }}>{cost != null ? money(cost) : String(view.stats.tool_count)}</T>
+              <T style={{ fontSize: 15, fontWeight: 800 }}>{cost != null ? "Calories / mo" : items(view).noun.startsWith("tool") ? "Tools" : "Items"}</T>
+              <T style={{ fontSize: 24, fontWeight: 900 }}>{cost != null ? money(cost) : String(items(view).n)}</T>
             </Col>
           </Row>
         </Row>
@@ -354,8 +395,8 @@ function TasteBanner({ view }: { view: StackView }) {
                   <Rule />
                   {shown.map((p) => (
                     <Col key={p.label}>
-                      <Row style={{ padding: "8px 0" }}>
-                        <ToolBadge tool={p.tool} name={p.label} size={28} radius={4} />
+                      <Row style={{ padding: "8px 0", ...(isStalePart(p) ? STALE_STYLE : {}) }}>
+                        <ItemLogo part={p} size={28} radius={4} />
                         <T style={{ fontSize: 19, marginLeft: 10, fontWeight: 600 }}>{clip(p.label, slots.length >= 4 ? 14 : 24)}</T>
                       </Row>
                       <Rule color="#d6d3cc" />

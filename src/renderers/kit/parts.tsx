@@ -1,8 +1,8 @@
 // Satori-safe drawing primitives for the kit renderer: part bodies (inline SVG), sprue gates, runners, the "+N" bag.
 // Both designs use these with their own theme; layouts live in taste.tsx and meme.tsx.
 import type { CSSProperties } from "react";
-import { ToolBadge } from "../shared";
-import { ROLE_SCALE, charsFor, fitParts, partsWidth, shapeFor, slotWidth, truncate, wrapLines, type Fitted, type KitPart, type KitRunner } from "./model";
+import { STALE_NOTE, STALE_STYLE, ToolBadge } from "../shared";
+import { ROLE_SCALE, charsFor, fitParts, nameFontSize, partsWidth, shapeFor, slotWidth, truncate, wrapLines, type Fitted, type KitPart, type KitRunner } from "./model";
 
 export interface KitTheme {
   frame: string; // runner plastic
@@ -61,12 +61,13 @@ function partMetrics(part: KitPart, s: number, theme: KitTheme) {
   const w = slotWidth(part.role, s);
   const body = Math.round(78 * ROLE_SCALE[part.role] * s);
   const gateH = Math.round(14 * s) + Math.round((78 - 78 * ROLE_SCALE[part.role]) * s * 0.25);
-  const fs = Math.max(9, Math.round(13.5 * s * (0.85 + ROLE_SCALE[part.role] * 0.15)));
-  const vfs = Math.max(8, Math.round(11 * s));
+  const ratio = theme.upper ? 0.76 : 0.62;
   const name = theme.upper ? part.name.toUpperCase() : part.name;
-  const lines = wrapLines(name, charsFor(w - 8 * s, fs, theme.upper ? 0.76 : 0.62), 2);
+  const fs = nameFontSize(name, w - 8 * s, Math.max(9, Math.round(13.5 * s * (0.85 + ROLE_SCALE[part.role] * 0.15))), ratio);
+  const vfs = Math.max(8, Math.round(11 * s));
+  const lines = wrapLines(name, charsFor(w - 8 * s, fs, ratio), 2);
   const version = part.version ? `Ver. ${truncate(part.version, charsFor(w - 6 * s, vfs, 0.66) - 5)}` : undefined;
-  const note = s >= 0.6 ? theme.roleNote?.(part) : undefined;
+  const note = part.stale ? STALE_NOTE : s >= 0.6 ? theme.roleNote?.(part) : undefined;
   const height = gateH + body + 5 * s + lines.length * fs * 1.15 + (version ? 2 * s + vfs * 1.25 : 0) + (note ? 2 * s + vfs * 1.25 : 0);
   return { w, body, gateH, fs, vfs, lines, version, note, height };
 }
@@ -95,7 +96,7 @@ export function PartSlot({ part, s, theme, index, runnerIndex }: { part: KitPart
   const c = plastic(theme, runnerIndex);
   const tilt = theme.tilt ? (index % 2 ? theme.tilt : -theme.tilt) : 0;
   return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: w, flexShrink: 0 }}>
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: w, flexShrink: 0, ...(part.stale ? STALE_STYLE : {}) }}>
       <div style={{ display: "flex", position: "relative", width: w, height: gateH, justifyContent: "center" }}>
         <div style={{ display: "flex", width: Math.max(2, Math.round(4 * s)), height: gateH, background: c.frame }} />
         <div style={{ display: "flex", position: "absolute", left: w / 2 + 5 * s, top: 0, fontFamily: theme.mono, fontSize: Math.max(8, Math.round(10 * s)), color: theme.muted, fontWeight: 700 }}>

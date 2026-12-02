@@ -2,7 +2,7 @@
 // taste and meme are two separate designs. Both stay Satori-compatible.
 import type { Renderer, StackView } from "@/core/types";
 import { brand } from "@/config/brand";
-import { stackLink } from "../shared";
+import { itemCount, stackLink } from "../shared";
 import { LayersMeme, memeHeadline } from "./meme";
 import { LayersTaste } from "./taste";
 import { buildLayers, headline, possessive, truncate } from "./model";
@@ -20,9 +20,10 @@ function tasteCopy(v: StackView): string {
 }
 
 function memeCopy(v: StackView): string {
-  const n = v.stats.tool_count;
+  const n = itemCount(v);
   const layers = buildLayers(v).length;
-  const tools = `${n} ${n === 1 ? "tool" : "tools"}`;
+  const noun = n === v.stats.tool_count ? ["tool", "tools"] : ["item", "items"];
+  const tools = `${n} ${n === 1 ? noun[0] : noun[1]}`;
   const tail =
     n <= 2 ? "Minimalist. Suspiciously." :
     n <= 10 ? `${memeHeadline(v)}. Sleep: optional.` :

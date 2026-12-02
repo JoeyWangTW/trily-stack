@@ -1,6 +1,7 @@
 // Kit model: turns a StackView into runners (one per slot) of numbered parts, plus fit/truncation helpers.
 // Pure functions only, so both designs and the tests share the same numbering and collapsing rules.
 import type { Format, PartView, RoleId, StackView, ToolView } from "@/core/types";
+import { isMethodItem, isStalePart } from "../shared";
 
 export interface KitPart {
   code: string; // "A1"
@@ -9,6 +10,8 @@ export interface KitPart {
   tool?: ToolView;
   facet: string;
   role: RoleId;
+  /** Carried forward and not confirmed for a long time. */
+  stale?: boolean;
 }
 
 export interface KitRunner {
@@ -45,15 +48,16 @@ export function buildRunners(view: StackView): KitRunner[] {
         if (seen.has(p.label)) continue;
         seen.add(p.label);
         const { name, version } = splitLabel(p);
-        const part: KitPart = { code: "", name, version, tool: p.tool, facet: p.facet, role: rig.role };
+        const part: KitPart = { code: "", name, version, tool: p.tool, facet: p.facet, role: rig.role, ...(isStalePart(p) ? { stale: true } : {}) };
         if (p.tool) parts.push(part);
         else {
-          loose.push(part);
+          if (isMethodItem(p)) loose.push(part);
           const k = FACET_NAME[p.facet] ?? p.facet.replace(/_/g, " ");
           spec.set(k, [...(spec.get(k) ?? []), p.label]);
         }
       }
-    // A slot with no tools (e.g. memory methods only) still gets parts: its values become blank parts.
+    // A slot with no tools (e.g. memory methods only) still gets parts: its methods become blank parts,
+    // and its attributes ("shared: yes") stay fine print.
     const final = parts.length ? parts : loose;
     if (!final.length) continue; // empty slots never render
     final.forEach((p, i) => (p.code = `${letter}${i + 1}`));
@@ -68,7 +72,7 @@ export function buildRunners(view: StackView): KitRunner[] {
       key: slot.key,
       label: slot.label,
       parts: final,
-      spec: parts.length ? [...spec].map(([k, v]) => `${k}: ${v.join(", ")}`) : [],
+      spec: [...spec].filter(([k]) => parts.length || k !== FACET_NAME.methods).map(([k, v]) => `${k}: ${v.join(", ")}`),
       roles,
     });
   }
@@ -129,6 +133,20 @@ export const CHAR_W = 0.56;
 
 export function charsFor(width: number, fontSize: number, ratio = CHAR_W): number {
   return Math.max(3, Math.floor(width / (fontSize * ratio)));
+}
+
+/** Words longer than this are truncated even after shrinking. */
+export const LONG_WORD = 14;
+
+/**
+ * Font size for a part name in a box `width` wide: shrink (down to `minRatio` of `fs`) until the longest word
+ * fits on one line, so "Superwhisper" or "NotebookLM" show in full instead of "SUPERWHIS…".
+ */
+export function nameFontSize(name: string, width: number, fs: number, ratio: number, minRatio = 0.6): number {
+  const longest = Math.min(LONG_WORD, Math.max(0, ...name.split(/\s+/).map((w) => w.length)));
+  if (longest <= charsFor(width, fs, ratio)) return fs;
+  const fit = Math.floor((width / (longest * ratio)) * 10) / 10;
+  return Math.max(Math.round(fs * minRatio * 10) / 10, Math.min(fs, fit));
 }
 
 // ---- Fitting parts onto a runner -------------------------------------------------------------

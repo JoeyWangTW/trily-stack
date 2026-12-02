@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "fixtures": "tsx scripts/build-fixtures.ts",
-    "seed:validate": "tsx scripts/seed/validate.ts"
+    "seed:validate": "tsx scripts/seed/validate.ts",
+    "logos:fetch": "tsx scripts/logos/fetch.ts"
   },
   "dependencies": {
     "html-to-image": "^1.11.13",
@@ -27,6 +28,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.16.0",
     "eslint-config-next": "^16.4.6",
+    "sharp": "0.35.6",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"

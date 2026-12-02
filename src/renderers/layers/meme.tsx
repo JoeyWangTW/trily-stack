@@ -1,7 +1,7 @@
 // Meme: a slightly crooked Jenga tower. The taller the stack, the more absurd the labels.
 import type { RendererProps, StackView } from "@/core/types";
 import { brand } from "@/config/brand";
-import { PoweredBy, ToolBadge, frameStyle } from "../shared";
+import { PoweredBy, STALE_NOTE, STALE_STYLE, ToolBadge, frameStyle, itemCount } from "../shared";
 import { buildGhost, buildLayers, capCount, fitRow, fitText, truncate, type Chip, type Ghost, type Layer } from "./model";
 
 const SKY = brand.colors.meme;
@@ -39,7 +39,7 @@ const LADDER: [number, string][] = [
 ];
 
 export function memeStickers(view: StackView, max: number): string[] {
-  const n = view.stats.tool_count;
+  const n = itemCount(view);
   const cost = view.stats.cost_monthly_usd && max > 1 ? view.stats.cost_monthly_usd : 0;
   // Most absurd first; the burn rate (if known) sits right behind it.
   // A later rung replaces an earlier one with the same "Key:" (tokens burned: some -> yes).
@@ -52,7 +52,7 @@ export function memeStickers(view: StackView, max: number): string[] {
 }
 
 export function memeHeadline(view: StackView): string {
-  const n = view.stats.tool_count;
+  const n = itemCount(view);
   if (n <= 2) return "Minimalist. Suspiciously.";
   if (n <= 5) return "A modest little tower";
   if (n <= 10) return "It's getting tall";
@@ -67,9 +67,10 @@ function stampFor(level: number, total: number): string {
 
 function MemeChip({ chip, font, badge, maxChars }: { chip: Chip; font: number; badge: number; maxChars: number }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", background: "#fff", border: `3px solid ${INK}`, borderRadius: 999, padding: "3px 12px 3px 3px", marginRight: 8, marginBottom: 6 }}>
+    <div style={{ display: "flex", alignItems: "center", background: "#fff", border: `3px ${chip.stale ? "dashed" : "solid"} ${INK}`, borderRadius: 999, padding: "3px 12px 3px 3px", marginRight: 8, marginBottom: 6, ...(chip.stale ? STALE_STYLE : {}) }}>
       <ToolBadge tool={chip.tool} name={chip.label} size={badge} radius={badge / 2} />
       <div style={{ display: "flex", marginLeft: 7, fontSize: font, fontFamily: BODY, fontWeight: 900, color: INK, whiteSpace: "nowrap" }}>{truncate(chip.label, maxChars)}</div>
+      {chip.stale ? <div style={{ display: "flex", marginLeft: 6, fontSize: Math.max(10, Math.round(font * 0.65)), fontFamily: BODY, fontWeight: 700, color: INK, whiteSpace: "nowrap" }}>{`(${STALE_NOTE})`}</div> : null}
     </div>
   );
 }

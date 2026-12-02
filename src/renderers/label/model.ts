@@ -1,5 +1,6 @@
 // Pure derivations for the "AI Facts" label. No JSX, no data deps: StackView in, plain values out.
 import type { PartView, RigView, RoleId, SlotView, StackView } from "@/core/types";
+import { isMethodItem, itemCount } from "../shared";
 
 /** Facet display names. StackView carries facet keys only (see PR "Contract gaps"). */
 const FACET_LABEL: Record<string, string> = {
@@ -110,7 +111,10 @@ export interface WeightedTool {
   score: number;
 }
 
-/** Every tool part, deduped by label, ordered "by weight" (rig weight_pct, else role default), ties by slot order. */
+/**
+ * Every ingredient (tool part, or a method/free-text item like "Instruction files"), deduped by label,
+ * ordered "by weight" (rig weight_pct, else role default), ties by slot order.
+ */
 export function toolsByWeight(view: StackView): WeightedTool[] {
   const best = new Map<string, WeightedTool & { order: number }>();
   let order = 0;
@@ -118,7 +122,7 @@ export function toolsByWeight(view: StackView): WeightedTool[] {
     for (const r of s.rigs) {
       const score = r.weight_pct ?? ROLE_WEIGHT[r.role];
       for (const p of r.parts) {
-        if (!p.tool) continue;
+        if (!p.tool && !isMethodItem(p)) continue;
         const prev = best.get(p.label);
         if (!prev || prev.score < score) best.set(p.label, { part: p, slot: s.key, score, order: prev?.order ?? order });
         order++;
@@ -127,7 +131,7 @@ export function toolsByWeight(view: StackView): WeightedTool[] {
   return [...best.values()].sort((a, b) => b.score - a.score || a.order - b.order);
 }
 
-/** The headline tools of a slot: tool parts of its first rig, then the rest. */
+/** The headline items of a slot: tool parts of its first rig, then the rest; a slot without tools lists its methods. */
 export function slotTools(slot: SlotView | SlotBlock): PartView[] {
   const seen = new Set<string>();
   const out: PartView[] = [];
@@ -135,6 +139,13 @@ export function slotTools(slot: SlotView | SlotBlock): PartView[] {
   for (const parts of rigs)
     for (const p of parts)
       if (p.tool && !seen.has(p.label)) {
+        seen.add(p.label);
+        out.push(p);
+      }
+  if (out.length) return out;
+  for (const parts of rigs)
+    for (const p of parts)
+      if (isMethodItem(p) && !seen.has(p.label)) {
         seen.add(p.label);
         out.push(p);
       }
@@ -163,9 +174,24 @@ export function totalCost(view: StackView): number | undefined {
 }
 
 export function ingredients(view: StackView): string {
-  return toolsByWeight(view)
-    .map((t) => t.part.label)
+  return ingredientParts(view)
+    .map((p) => p.label)
     .join(", ");
+}
+
+/** Ingredients as parts (for the logo list), heaviest first. */
+export function ingredientParts(view: StackView): PartView[] {
+  return toolsByWeight(view).map((t) => t.part);
+}
+
+/** "1 item" / "3 tools". stats.tool_count leaves out methods, so count them too. */
+export function itemNoun(n: number, allTools: boolean): string {
+  return allTools ? (n === 1 ? "tool" : "tools") : n === 1 ? "item" : "items";
+}
+
+export function items(view: StackView): { n: number; noun: string } {
+  const n = itemCount(view);
+  return { n, noun: itemNoun(n, n === view.stats.tool_count) };
 }
 
 export function isCompiled(view: StackView): boolean {
@@ -228,8 +254,9 @@ export function warnings(view: StackView, max = 4): string[] {
   if (view.slots.some((s) => s.key === "dictation")) out.push("May be heard talking to a laptop in public. This is normal now.");
   const cost = view.stats.cost_monthly_usd;
   if (cost != null && cost >= 200) out.push(`Burn rate ${money(cost)}/mo. Keep label away from accountants.`);
-  if (view.stats.tool_count >= 15) out.push(`${view.stats.tool_count} tools. Some of them are probably talking to each other right now.`);
-  if (view.stats.tool_count <= 2) out.push("Single-origin stack. Small batch. Artisanal.");
+  const { n, noun } = items(view);
+  if (n >= 15) out.push(`${n} ${noun}. Some of them are probably talking to each other right now.`);
+  if (n <= 2) out.push("Single-origin stack. Small batch. Artisanal.");
 
   const fillers = [
     "Do not operate heavy machinery while the agent is thinking.",
@@ -251,8 +278,8 @@ export function warnings(view: StackView, max = 4): string[] {
 
 /** Sticker text for the meme label. */
 export function stickerText(view: StackView): [string, string] {
-  const n = view.stats.tool_count;
-  if (n >= 10) return ["NOW WITH", `${n} TOOLS`];
+  const { n, noun } = items(view);
+  if (n >= 10) return ["NOW WITH", `${n} ${noun.toUpperCase()}`];
   if (n <= 2) return ["SMALL", "BATCH"];
   return ["100%", "VIBE-CODED"];
 }

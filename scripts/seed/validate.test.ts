@@ -67,7 +67,7 @@ describe("seed data", () => {
   it("flags duplicate tool domains", () => {
     const t = structuredClone(tools) as { tools: { homepage?: string | null }[] };
     t.tools[0]!.homepage = "https://www.example.com/a";
-    t.tools[1]!.homepage = "https://example.com/b";
-    expect(checkTools(t).map((i) => i.message)).toEqual([expect.stringContaining("duplicate tool domain example.com")]);
+    t.tools[1]!.homepage = "https://example.com/a/";
+    expect(checkTools(t).map((i) => i.message)).toEqual([expect.stringContaining("duplicate tool domain example.com/a")]);
   });
 });

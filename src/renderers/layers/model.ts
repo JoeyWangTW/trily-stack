@@ -1,5 +1,6 @@
 // Layer model shared by the taste and meme designs. Pure functions, no React.
 import type { PartView, RigView, SlotView, StackView, ToolView } from "@/core/types";
+import { isStalePart } from "../shared";
 
 /** Physical stacking: foundations at the bottom, the interface you talk to on top. */
 const STACK_RANK: Record<string, number> = { memory: 0, personal_agent: 1, coding_agent: 2, dictation: 3 };
@@ -11,6 +12,8 @@ export interface Chip {
   label: string;
   facet: string;
   tool?: ToolView;
+  /** Carried forward and not confirmed for a long time: drawn faded with a "may be out of date" marker. */
+  stale?: boolean;
 }
 
 export interface LayerRig {
@@ -57,7 +60,7 @@ export function buildLayers(view: StackView): Layer[] {
         if (p.tool) {
           if (seen.has(p.label)) continue;
           seen.add(p.label);
-          const c = { label: p.label, facet: p.facet, tool: p.tool };
+          const c: Chip = { label: p.label, facet: p.facet, tool: p.tool, ...(isStalePart(p) ? { stale: true } : {}) };
           rigChips.push(c);
           chips.push(c);
         } else {

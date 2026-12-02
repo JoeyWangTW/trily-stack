@@ -37,7 +37,7 @@ Seed tool options (names to verify later; models stored as family + free-text ve
 - dictation: Wispr Flow (rising), Superwhisper, ChatGPT Voice, Apple Dictation
 - memory tools: Obsidian (rising), Notion, NotebookLM, claude-mem, mem0, Honcho, Granola
 
-Logos: don't hotlink; a generated letter-badge fallback is used for now (`logo_url: null`).
+Logos: committed PNGs under `public/logos/` (see Logos below); never hotlinked. Letter-badge fallback when `logo_url` is null or the image fails.
 
 ### StackDoc (stored JSON) — example shape
 ```json
@@ -80,3 +80,7 @@ Rules: snapshots immutable; exactly one `is_current`; `carried_forward` + `last_
 - **people**: `data/seed/people.json` is the person registry; each person's StackDoc lives in `data/seed/people/<slug>.json` and must be registered in `data/seed/people/index.ts`.
 - **Format sizes** live in `FORMAT_SIZE` (types.ts): page 1080 wide (content height), og 1200x630, banner 1500x500.
 - **Share copy links**: person stacks link to `/u/<slug>/`; anonymous stacks link to `/build/` (the view doesn't carry the share hash).
+
+## Logos
+
+Tool logos are fetched from each tool's public site icon (apple-touch-icon / favicon, then Google s2, then DuckDuckGo) for identification purposes only, re-encoded to 128x128 PNG and committed to `public/logos/<id>.png`. Models use their lab's logo. `tools.json` stores `logo_url: "logos/<id>.png"`, resolved under the basePath by `assetUrl`. Any logo can be replaced by dropping a new PNG in place; run `pnpm logos:fetch [--force] [ids...]` to refetch. Tools without a usable icon keep `logo_url: null` and render the letter badge. Logos are trademarks of their owners and do not imply endorsement.
