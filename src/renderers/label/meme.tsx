@@ -17,6 +17,7 @@ import {
   totalCost,
   warnings,
 } from "./model";
+import { ChartPart } from "./chart";
 
 const INK = "#0d0d0d";
 const YELLOW = brand.colors.meme;
@@ -96,8 +97,8 @@ function IngredientStickers({ view, max = 18 }: { view: StackView; max?: number 
               ...(isStalePart(p) ? STALE_STYLE : {}),
             }}
           >
-            <ItemLogo part={p} size={22} radius={6} />
-            <T style={{ fontSize: 16, fontWeight: 900, marginLeft: 6, textTransform: "uppercase" }}>{`${clip(p.label, 22)}${isStalePart(p) ? "†" : ""}`}</T>
+            <ItemLogo part={p} size={28} radius={7} />
+            <T style={{ fontSize: 16, fontWeight: 900, marginLeft: 7, textTransform: "uppercase" }}>{`${clip(p.label, 22)}${isStalePart(p) ? "†" : ""}`}</T>
           </Row>
         ))}
         {parts.length > shown.length ? (
@@ -111,11 +112,25 @@ function IngredientStickers({ view, max = 18 }: { view: StackView; max?: number 
   );
 }
 
-function rigLine(parts: PartView[], max: number): string {
+/** A rig as a "+"-joined line of values, each tool with its logo inline. */
+function RigLine({ parts, max }: { parts: PartView[]; max: number }) {
   // "Shared across agents: Yes" reads as noise in a one-liner.
-  const labels = parts.filter((p) => p.facet !== "shared_across_agents").map((p) => `${clip(p.label, 30)}${isStalePart(p) ? "†" : ""}`);
-  const shown = labels.slice(0, max);
-  return `${shown.join(" + ")}${labels.length > max ? ` +${labels.length - max}` : ""}`;
+  const all = parts.filter((p) => p.facet !== "shared_across_agents");
+  const shown = all.slice(0, max);
+  return (
+    <div style={{ display: "flex", fontSize: 22, lineHeight: 1.3, flexWrap: "wrap", alignItems: "center" }}>
+      {shown.map((p, i) => (
+        <ChartPart
+          key={p.label}
+          part={p}
+          logo={18}
+          text={`${clip(p.label, 30)}${isStalePart(p) ? "†" : ""}${i < shown.length - 1 ? " +" : ""}`}
+          style={{ marginRight: 7 }}
+        />
+      ))}
+      {all.length > max ? <T>{`+${all.length - max}`}</T> : null}
+    </div>
+  );
 }
 
 function ownerTag(view: StackView): string {
@@ -171,7 +186,7 @@ function MemePage({ view }: { view: StackView }) {
                 <Row key={i} style={{ justifyContent: "space-between", padding: "5px 0 5px 24px", alignItems: "flex-start" }}>
                   <Col style={{ flexGrow: 1, minWidth: 0, marginRight: 16 }}>
                     <T style={{ fontSize: 18, fontWeight: 800, color: RED, letterSpacing: 1 }}>{ROLE_MEME[r.role].toUpperCase()}</T>
-                    <div style={{ display: "flex", fontSize: 22, lineHeight: 1.3, flexWrap: "wrap" }}>{rigLine(r.parts, 8)}</div>
+                    <RigLine parts={r.parts} max={8} />
                   </Col>
                   <T style={{ fontSize: 24, fontWeight: 900, flexShrink: 0 }}>{r.weight_pct != null ? `${r.weight_pct}%` : "VIBES"}</T>
                 </Row>

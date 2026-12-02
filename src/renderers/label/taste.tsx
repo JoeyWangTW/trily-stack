@@ -20,6 +20,7 @@ import {
   fitLabels,
   type SlotBlock,
 } from "./model";
+import { ChartPart } from "./chart";
 
 const INK = "#111";
 const PAPER = "#f3f0e8";
@@ -48,7 +49,7 @@ function Ingredients({ parts, size, logo, max, gapY = 6 }: { parts: PartView[]; 
       {parts.map((p, i) => (
         <Row key={p.label} style={{ marginRight: 10, marginBottom: gapY, flexShrink: 0, ...(isStalePart(p) ? STALE_STYLE : {}) }}>
           <ItemLogo part={p} size={logo} radius={Math.round(logo / 5)} />
-          <T style={{ marginLeft: 5 }}>{`${clip(p.label, max)}${isStalePart(p) ? "†" : ""}${i < parts.length - 1 ? "," : "."}`}</T>
+          <T style={{ marginLeft: Math.round(logo / 4) }}>{`${clip(p.label, max)}${isStalePart(p) ? "†" : ""}${i < parts.length - 1 ? "," : "."}`}</T>
         </Row>
       ))}
       {anyStale ? <T style={{ color: MUTED, fontSize: Math.round(size * 0.85), marginBottom: gapY }}>{`† ${STALE_NOTE}`}</T> : null}
@@ -92,12 +93,16 @@ function SlotRows({ slot }: { slot: SlotBlock }) {
               <Col key={f.facet}>
                 <Rule indent={facetIndent} />
                 <Row style={{ padding: `5px 0 5px ${facetIndent}px`, alignItems: "flex-start" }}>
-                  <T style={{ fontSize: 21, width: 150, flexShrink: 0, color: INK }}>{f.label}</T>
-                  <div style={{ display: "flex", fontSize: 21, fontWeight: 700, flexGrow: 1, flexWrap: "wrap", lineHeight: 1.3 }}>
+                  <T style={{ fontSize: 21, width: 150, flexShrink: 0, color: INK, lineHeight: 1.3 }}>{f.label}</T>
+                  <div style={{ display: "flex", fontSize: 21, fontWeight: 700, flexGrow: 1, minWidth: 0, flexWrap: "wrap", alignItems: "center", lineHeight: 1.3 }}>
                     {f.parts.map((p, i) => (
-                      <div key={p.label} style={{ display: "flex", marginRight: 6, ...(isStalePart(p) ? STALE_STYLE : {}) }}>
-                        {`${clip(p.label, 36)}${isStalePart(p) ? "†" : ""}${i < f.parts.length - 1 ? "," : ""}`}
-                      </div>
+                      <ChartPart
+                        key={p.label}
+                        part={p}
+                        logo={18}
+                        text={`${clip(p.label, 34)}${isStalePart(p) ? "†" : ""}${i < f.parts.length - 1 ? "," : ""}`}
+                        style={{ marginRight: 8 }}
+                      />
                     ))}
                   </div>
                 </Row>
@@ -172,7 +177,7 @@ function TastePage({ view }: { view: StackView }) {
         </Col>
 
         <div style={{ display: "flex", marginTop: 18 }}>
-          <Ingredients parts={ingredientParts(view)} size={18} logo={20} max={32} />
+          <Ingredients parts={ingredientParts(view)} size={18} logo={24} max={32} />
         </div>
 
         <Row style={{ justifyContent: "space-between", marginTop: 28 }}>
@@ -188,18 +193,31 @@ function TastePage({ view }: { view: StackView }) {
 
 /** One line of [logo + name] ingredients that fits the right column; the rest becomes "+N". */
 function OgIngredients({ view }: { view: StackView }) {
-  const fit = fitLabels(ingredientParts(view), 46, 16);
+  const fit = fitLabels(ingredientParts(view), 44, 16);
   return (
     <Row style={{ marginTop: 10, fontSize: 16, overflow: "hidden" }}>
       <T style={{ fontWeight: 800, marginRight: 8 }}>INGREDIENTS:</T>
       {fit.shown.length === 0 ? <T>None declared</T> : null}
       {fit.shown.map((p) => (
         <Row key={p.label} style={{ marginRight: 10, flexShrink: 0, ...(isStalePart(p) ? STALE_STYLE : {}) }}>
-          <ItemLogo part={p} size={16} radius={3} />
-          <T style={{ marginLeft: 4 }}>{p.text}</T>
+          <ItemLogo part={p} size={20} radius={4} />
+          <T style={{ marginLeft: 5 }}>{p.text}</T>
         </Row>
       ))}
       {fit.hidden > 0 ? <T style={{ color: MUTED }}>{`+${fit.hidden}`}</T> : null}
+    </Row>
+  );
+}
+
+/** A facts-row value list on one line: logo + name per tool, what doesn't fit becomes "+N". */
+function OgChartValues({ parts }: { parts: PartView[] }) {
+  const fit = fitLabels(parts, 26, 20);
+  return (
+    <Row style={{ fontSize: 22, fontWeight: 700, flexGrow: 1, minWidth: 0, overflow: "hidden" }}>
+      {fit.shown.map((p, i) => (
+        <ChartPart key={p.label} part={p} logo={22} text={`${p.text}${isStalePart(p) ? "†" : ""}${i < fit.shown.length - 1 ? "," : ""}`} style={{ marginRight: 8 }} />
+      ))}
+      {fit.hidden > 0 ? <T style={{ color: MUTED, fontWeight: 400 }}>{`+${fit.hidden}`}</T> : null}
     </Row>
   );
 }
@@ -280,9 +298,8 @@ function TasteOg({ view }: { view: StackView }) {
                       <Col key={f.facet}>
                         <Rule indent={28} />
                         <Row style={{ padding: "7px 0 7px 28px" }}>
-                          {f.parts[0] ? <ItemLogo part={f.parts[0]} size={28} radius={4} /> : <div style={{ display: "flex", width: 28 }} />}
-                          <T style={{ fontSize: 22, width: 130, marginLeft: 12, flexShrink: 0 }}>{f.label}</T>
-                          <T style={{ fontSize: 22, fontWeight: 700, ...(f.parts.every(isStalePart) ? STALE_STYLE : {}) }}>{clip(f.parts.map((p) => p.label).join(", "), 30)}</T>
+                          <T style={{ fontSize: 22, width: 150, flexShrink: 0 }}>{f.label}</T>
+                          <OgChartValues parts={f.parts} />
                         </Row>
                       </Col>
                     ))}
