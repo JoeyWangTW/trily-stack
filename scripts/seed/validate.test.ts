@@ -29,6 +29,41 @@ describe("seed data", () => {
     expect(issues).toContain("non-empty entry without evidence");
   });
 
+  it("every person has a canonical x_handle and an X avatar URL in the view", () => {
+    const p = (people as { people: { slug: string; handle: string; x_handle?: string }[] }).people;
+    expect(p.find((x) => x.slug === "alexfinn")!.x_handle).toBe("AlexFinn");
+    for (const person of p) {
+      const owner = getPersonStackView(person.slug)!.owner;
+      expect(owner.handle).toBe(person.x_handle);
+      expect(owner.avatar_url).toBe(`https://unavatar.io/x/${person.x_handle}?fallback=false`);
+    }
+  });
+
+  it("flags x_handle / avatar_url mismatches", () => {
+    const bad = structuredClone(people) as { people: { x_handle?: string; avatar_url: string | null }[] };
+    bad.people[0]!.x_handle = "someoneelse";
+    bad.people[1]!.avatar_url = "https://example.com/a.png";
+    const issues = checkSeed({ ...input, people: bad }).map((i) => i.message);
+    expect(issues.some((m) => m.includes("x_handle someoneelse"))).toBe(true);
+    expect(issues.some((m) => m.includes("avatar_url must be"))).toBe(true);
+  });
+
+  it("riley's dictation is the dot tool in voice-chat mode, and his diff pairs Wispr Flow -> dot", () => {
+    const view = getPersonStackView("rileybrown")!;
+    const parts = view.slots.find((s) => s.key === "dictation")!.rigs[0]!.parts;
+    expect(parts.map((p) => p.label)).toEqual(["dot", "Voice chat", "Earbuds"]);
+    expect(parts[0]!.tool!.id).toBe("dot");
+    expect(view.changes_since_previous).toEqual({
+      from: "2025-02-26",
+      added: ["Claude Code"],
+      removed: ["Cursor", "Windsurf"],
+      replaced: [
+        { from: "v0", to: "Codex" },
+        { from: "Wispr Flow", to: "dot" },
+      ],
+    });
+  });
+
   it("flags duplicate tool domains", () => {
     const t = structuredClone(tools) as { tools: { homepage?: string | null }[] };
     t.tools[0]!.homepage = "https://www.example.com/a";

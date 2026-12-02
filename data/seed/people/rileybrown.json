@@ -179,7 +179,7 @@
               "facets": {
                 "tool": [
                   {
-                    "custom_name": "dot voice"
+                    "tool": "dot"
                   }
                 ],
                 "mode": {

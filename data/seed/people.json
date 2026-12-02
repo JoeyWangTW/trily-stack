@@ -6,8 +6,9 @@
       "slug": "karpathy",
       "display_name": "Andrej Karpathy",
       "handle": "karpathy",
+      "x_handle": "karpathy",
       "x_user_id": null,
-      "avatar_url": null,
+      "avatar_url": "https://unavatar.io/x/karpathy?fallback=false",
       "bio_note": "AI researcher and educator who coined the term vibe coding.",
       "stack_id": "stk_karpathy"
     },
@@ -16,8 +17,9 @@
       "slug": "rileybrown",
       "display_name": "Riley Brown",
       "handle": "rileybrown",
+      "x_handle": "rileybrown",
       "x_user_id": null,
-      "avatar_url": null,
+      "avatar_url": "https://unavatar.io/x/rileybrown?fallback=false",
       "bio_note": "Creator who builds apps with AI agents and teaches it on camera.",
       "stack_id": "stk_rileybrown"
     },
@@ -26,8 +28,9 @@
       "slug": "alexfinn",
       "display_name": "Alex Finn",
       "handle": "AlexFinn",
+      "x_handle": "AlexFinn",
       "x_user_id": null,
-      "avatar_url": null,
+      "avatar_url": "https://unavatar.io/x/AlexFinn?fallback=false",
       "bio_note": "Founder and creator who shares his AI agent setups.",
       "stack_id": "stk_alexfinn"
     },
@@ -36,8 +39,9 @@
       "slug": "mckaywrigley",
       "display_name": "McKay Wrigley",
       "handle": "mckaywrigley",
+      "x_handle": "mckaywrigley",
       "x_user_id": null,
-      "avatar_url": null,
+      "avatar_url": "https://unavatar.io/x/mckaywrigley?fallback=false",
       "bio_note": "Builder and AI coding teacher who runs several agents in parallel.",
       "stack_id": "stk_mckaywrigley"
     },
@@ -46,8 +50,9 @@
       "slug": "garrytan",
       "display_name": "Garry Tan",
       "handle": "garrytan",
+      "x_handle": "garrytan",
       "x_user_id": null,
-      "avatar_url": null,
+      "avatar_url": "https://unavatar.io/x/garrytan?fallback=false",
       "bio_note": "Y Combinator president and CEO who still ships code daily.",
       "stack_id": "stk_garrytan"
     },
@@ -56,8 +61,9 @@
       "slug": "gregisenberg",
       "display_name": "Greg Isenberg",
       "handle": "gregisenberg",
+      "x_handle": "gregisenberg",
       "x_user_id": null,
-      "avatar_url": null,
+      "avatar_url": "https://unavatar.io/x/gregisenberg?fallback=false",
       "bio_note": "Startup founder and podcaster focused on AI-native products.",
       "stack_id": "stk_gregisenberg"
     },
@@ -66,8 +72,9 @@
       "slug": "levelsio",
       "display_name": "Pieter Levels",
       "handle": "levelsio",
+      "x_handle": "levelsio",
       "x_user_id": null,
-      "avatar_url": null,
+      "avatar_url": "https://unavatar.io/x/levelsio?fallback=false",
       "bio_note": "Indie maker who ships solo products, often straight on the server.",
       "stack_id": "stk_levelsio"
     },
@@ -76,8 +83,9 @@
       "slug": "theo",
       "display_name": "Theo",
       "handle": "theo",
+      "x_handle": "theo",
       "x_user_id": null,
-      "avatar_url": null,
+      "avatar_url": "https://unavatar.io/x/theo?fallback=false",
       "bio_note": "Developer, YouTuber and founder building his own AI coding tools.",
       "stack_id": "stk_theo"
     }

@@ -89,12 +89,13 @@ function expandSlots(snap: Snapshot, tools: ToolIndex, registry: SlotRegistry): 
 
 interface ToolOccurrence {
   label: string; // tool name + version: version bumps count as replacements
-  group: string; // slot/facet
+  toolId: string;
+  /** slot/facet/kind/role: only tools in the same group can replace each other. */
+  group: string;
 }
 
 function occurrences(snap: Snapshot, tools: ToolIndex, registry: SlotRegistry): ToolOccurrence[] {
   const out: ToolOccurrence[] = [];
-  const seen = new Set<string>();
   for (const def of registry.slots) {
     const entry = snap.entries.find((e) => e.slot === def.key);
     if (!entry) continue;
@@ -103,10 +104,11 @@ function occurrences(snap: Snapshot, tools: ToolIndex, registry: SlotRegistry): 
         const v = rig.facets[f.key];
         if (!Array.isArray(v)) continue;
         for (const ref of v) {
-          const label = partLabel(ref, toolView(ref, tools, f));
-          if (seen.has(label)) continue;
-          seen.add(label);
-          out.push({ label, group: `${def.key}/${f.key}` });
+          const tool = toolView(ref, tools, f);
+          const kinds: string[] = (ref.tool && tools.get(ref.tool)?.kinds) || [tool.kind];
+          const facetKinds: readonly string[] = f.tool_kinds ?? [];
+          const kind = kinds.find((k) => facetKinds.includes(k)) ?? kinds[0];
+          out.push({ label: partLabel(ref, tool), toolId: tool.id, group: `${def.key}/${f.key}/${kind}/${rig.role}` });
         }
       }
     }
@@ -114,10 +116,17 @@ function occurrences(snap: Snapshot, tools: ToolIndex, registry: SlotRegistry): 
   return out;
 }
 
+function uniqueLabels(occ: ToolOccurrence[]): string[] {
+  return [...new Set(occ.map((o) => o.label))];
+}
+
 /**
- * Tool-level diff between two snapshots. Identity is the part label (name + version),
- * so "Claude Opus 4.6" -> "Claude Opus 5.5" is a replacement. Removed/added tools in the
- * same slot/facet are paired up as replacements in registry order.
+ * Tool-level diff between two snapshots. Identity is the part label (name + version), and a
+ * tool counts as added/removed only if its label is new/gone anywhere in the stack. A removed
+ * and an added tool pair up as `replaced` only within the same slot, facet, tool kind and rig
+ * role, and only when unambiguous: first the same tool with a new version ("Claude Opus 4.6" ->
+ * "Claude Opus 5.5"), then a group with exactly one removed and one added tool. Everything else
+ * is reported as plain added/removed.
  */
 export function diffSnapshots(
   prev: Snapshot,
@@ -129,23 +138,36 @@ export function diffSnapshots(
   const c = occurrences(curr, tools, registry);
   const pLabels = new Set(p.map((o) => o.label));
   const cLabels = new Set(c.map((o) => o.label));
-  const removed = p.filter((o) => !cLabels.has(o.label));
-  const added = c.filter((o) => !pLabels.has(o.label));
-  const replaced: { from: string; to: string }[] = [];
-  const usedAdded = new Set<ToolOccurrence>();
-  const leftoverRemoved: string[] = [];
+  const removed = uniqueLabels(p).filter((l) => !cLabels.has(l));
+  const added = uniqueLabels(c).filter((l) => !pLabels.has(l));
+  const pairs = new Map<string, string>(); // removed label -> added label
+  const usedAdded = new Set<string>();
+  const pair = (from: string, to: string) => {
+    pairs.set(from, to);
+    usedAdded.add(to);
+  };
+  const occOf = (occ: ToolOccurrence[], label: string) => occ.filter((o) => o.label === label);
+
+  // 1. Same tool, new version, same group.
   for (const r of removed) {
-    const match = added.find((a) => a.group === r.group && !usedAdded.has(a));
-    if (match) {
-      usedAdded.add(match);
-      replaced.push({ from: r.label, to: match.label });
-    } else leftoverRemoved.push(r.label);
+    const ro = occOf(p, r);
+    const match = added.find(
+      (a) => !usedAdded.has(a) && occOf(c, a).some((ao) => ro.some((x) => x.group === ao.group && x.toolId === ao.toolId)),
+    );
+    if (match) pair(r, match);
   }
+  // 2. Exactly one unpaired removed and one unpaired added tool in a group.
+  for (const group of new Set(p.map((o) => o.group))) {
+    const rs = removed.filter((r) => !pairs.has(r) && occOf(p, r).some((o) => o.group === group));
+    const as = added.filter((a) => !usedAdded.has(a) && occOf(c, a).some((o) => o.group === group));
+    if (rs.length === 1 && as.length === 1) pair(rs[0]!, as[0]!);
+  }
+
   return {
     from: prev.as_of,
-    added: added.filter((a) => !usedAdded.has(a)).map((a) => a.label),
-    removed: leftoverRemoved,
-    replaced,
+    added: added.filter((a) => !usedAdded.has(a)),
+    removed: removed.filter((r) => !pairs.has(r)),
+    replaced: removed.filter((r) => pairs.has(r)).map((r) => ({ from: r, to: pairs.get(r)! })),
   };
 }
 
@@ -164,7 +186,8 @@ export function toView(
   if (stack.owner.type === "person") {
     const person = ctx.people?.get(stack.owner.person_id);
     owner = { kind: "person", display_name: person?.display_name ?? stack.title, unofficial: stack.unofficial };
-    if (person?.handle) owner.handle = person.handle;
+    const handle = person?.x_handle ?? person?.handle;
+    if (handle) owner.handle = handle;
     if (person?.avatar_url) owner.avatar_url = person.avatar_url;
   } else {
     owner = { kind: "anon", display_name: stack.owner.display_name?.trim() || "Anonymous", unofficial: stack.unofficial };

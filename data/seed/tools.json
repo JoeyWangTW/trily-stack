@@ -250,7 +250,8 @@
       "id": "dot",
       "name": "dot",
       "kinds": [
-        "personal_agent"
+        "personal_agent",
+        "dictation"
       ],
       "trend": "rising",
       "logo_url": null,

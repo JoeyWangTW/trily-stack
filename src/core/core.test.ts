@@ -85,7 +85,13 @@ describe("toView", () => {
 
   it("expands the current snapshot", () => {
     expect(view.as_of).toBe("2026-11-01");
-    expect(view.owner).toEqual({ kind: "person", display_name: "Andrej Karpathy", handle: "karpathy", unofficial: true });
+    expect(view.owner).toEqual({
+      kind: "person",
+      display_name: "Andrej Karpathy",
+      handle: "karpathy",
+      avatar_url: "https://unavatar.io/x/karpathy?fallback=false",
+      unofficial: true,
+    });
     expect(view.slots.map((s) => s.key)).toEqual(["coding_agent", "dictation"]);
     const rig = view.slots[0]!.rigs[0]!;
     expect(rig.parts.map((p) => p.label)).toEqual(["Claude Opus 5.5", "Claude Code", "Desktop app"]);
@@ -103,9 +109,9 @@ describe("toView", () => {
   it("includes changes since the previous snapshot", () => {
     expect(view.changes_since_previous).toEqual({
       from: "2025-08-24",
-      added: [],
-      removed: ["Cursor", "Codex"],
-      replaced: [{ from: "GPT 5 Pro", to: "Claude Opus 5.5" }],
+      added: ["Claude Opus 5.5"],
+      removed: ["Cursor", "Codex", "GPT 5 Pro"],
+      replaced: [],
     });
   });
 
@@ -136,6 +142,55 @@ describe("diffSnapshots", () => {
       added: ["Obsidian"],
       removed: [],
       replaced: [{ from: "Claude Opus 5.5", to: "Claude Opus 6" }],
+    });
+  });
+
+  type Snap = ReturnType<typeof pickSnapshot>;
+  const snap = (as_of: string, rigs: Snap["entries"][number]["rigs"], extra: Snap["entries"] = []): Snap => ({
+    id: `snp_${as_of}`,
+    as_of,
+    is_current: false,
+    source_kind: "curated",
+    entries: [{ slot: "coding_agent", rigs }, ...extra],
+  });
+
+  it("does not pair tools across rig roles", () => {
+    const a = snap("2025-01-01", [{ role: "primary", facets: { model: [{ tool: "claude-sonnet" }] } }]);
+    const b = snap("2025-06-01", [{ role: "specific_tasks", facets: { model: [{ tool: "gpt", version: "5 Pro" }] } }]);
+    expect(diffSnapshots(a, b, tools, registry)).toEqual({ from: "2025-01-01", added: ["GPT 5 Pro"], removed: ["Claude Sonnet"], replaced: [] });
+  });
+
+  it("does not pair across facets (model vs harness)", () => {
+    const a = snap("2025-01-01", [{ role: "primary", facets: { model: [{ tool: "claude-sonnet" }] } }]);
+    const b = snap("2025-06-01", [{ role: "primary", facets: { harness: [{ tool: "codex" }] } }]);
+    expect(diffSnapshots(a, b, tools, registry).replaced).toEqual([]);
+  });
+
+  it("only pairs unambiguous 1:1 swaps, but always pairs version bumps of the same tool", () => {
+    const a = snap("2025-01-01", [{ role: "primary", facets: { model: [{ tool: "gpt", version: "5.3" }], harness: [{ tool: "cursor" }, { tool: "windsurf" }] } }]);
+    const b = snap("2025-06-01", [
+      { role: "primary", facets: { model: [{ tool: "kimi", version: "K3" }, { tool: "gpt", version: "5.6" }], harness: [{ tool: "claude-code" }] } },
+    ]);
+    expect(diffSnapshots(a, b, tools, registry)).toEqual({
+      from: "2025-01-01",
+      added: ["Kimi K3", "Claude Code"],
+      removed: ["Cursor", "Windsurf"],
+      replaced: [{ from: "GPT 5.3", to: "GPT 5.6" }],
+    });
+  });
+
+  it("pairs a 1:1 swap in the same slot, facet and role", () => {
+    const dict = (tool: string): Snap["entries"] => [{ slot: "dictation", rigs: [{ role: "primary", facets: { tool: [{ tool }] } }] }];
+    const a = snap("2025-01-01", [{ role: "primary", facets: { harness: [{ tool: "windsurf" }] } }], dict("wispr-flow"));
+    const b = snap("2025-06-01", [{ role: "primary", facets: { harness: [{ tool: "codex" }] } }], dict("dot"));
+    expect(diffSnapshots(a, b, tools, registry)).toEqual({
+      from: "2025-01-01",
+      added: [],
+      removed: [],
+      replaced: [
+        { from: "Windsurf", to: "Codex" },
+        { from: "Wispr Flow", to: "dot" },
+      ],
     });
   });
 });

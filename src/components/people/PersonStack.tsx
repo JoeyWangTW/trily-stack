@@ -5,8 +5,8 @@ import { rendererList, renderers } from "@/renderers";
 import { ScaledPreview } from "@/components/render/ScaledPreview";
 import { downloadPng } from "@/components/render/exportPng";
 import { DiffView } from "./DiffView";
-import { EntryEvidence } from "./Evidence";
-import { formatMonth } from "./constants";
+import { EntryEvidence, StaleTag } from "./Evidence";
+import { formatDate, formatMonth } from "./constants";
 import type { SnapshotInfo } from "./types";
 
 const TONES: { id: Tone; label: string }[] = [
@@ -32,6 +32,7 @@ export function PersonStack({ slug, snapshots, defaultVariant, defaultTone }: Pr
   const renderer = renderers[variant];
   const Comp = renderer.components[tone];
   const size = FORMAT_SIZE.page;
+  const staleEntries = snap.entries.filter((e) => e.stale && e.tools.length > 0);
 
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 32, alignItems: "flex-start" }}>
@@ -64,6 +65,15 @@ export function PersonStack({ slug, snapshots, defaultVariant, defaultTone }: Pr
             <Comp view={snap.view} format="page" />
           </ScaledPreview>
         </div>
+        {staleEntries.map((e) => (
+          <div key={e.slot} style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", fontSize: 13, color: "#5c5c57", padding: "8px 12px", borderRadius: 10, background: "#f4f4f1", border: "1px dashed #c8c8c0" }}>
+            <StaleTag />
+            <span>
+              <strong>{e.tools.join(", ")}</strong>
+              {` (${e.slotLabel}) was last confirmed ${e.lastConfirmed ? formatDate(e.lastConfirmed) : "over a year ago"}, over 12 months before this snapshot.`}
+            </span>
+          </div>
+        ))}
         <h2 style={{ fontSize: 18, margin: "18px 0 0" }}>{`Receipts · ${formatMonth(snap.as_of)}`}</h2>
         <p className="muted" style={{ margin: 0, fontSize: 13 }}>
           Each slot links to the public posts it was compiled from. Dashed chips are not usage claims.

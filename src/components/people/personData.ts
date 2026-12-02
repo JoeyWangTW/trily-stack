@@ -1,7 +1,7 @@
 // Server-side helpers that turn data-layer StackDocs into serializable page props.
 import { isStale, orderedSnapshots, type StackDoc } from "@/core";
 import { getPeople, getPersonStackDoc, getSlotDefs, getTools, viewOf } from "@/data";
-import type { EntryInfo, PersonSummary, SnapshotInfo } from "./types";
+import type { EntryInfo, PersonSummary, SnapshotInfo, ToolChip } from "./types";
 
 /** Snapshots newest first, each with its view (incl. diff vs previous) and evidence. */
 export function snapshotInfos(doc: StackDoc): SnapshotInfo[] {
@@ -9,26 +9,33 @@ export function snapshotInfos(doc: StackDoc): SnapshotInfo[] {
   const order = new Map(slotDefs.map((s) => [s.key, s.order]));
   return orderedSnapshots(doc)
     .reverse()
-    .map((snap) => ({
-      id: snap.id,
-      as_of: snap.as_of,
-      is_current: snap.is_current,
-      view: viewOf(doc, snap.id),
-      entries: [...snap.entries]
-        .sort((a, b) => (order.get(a.slot) ?? 99) - (order.get(b.slot) ?? 99))
-        .map((e): EntryInfo => ({
-          slot: e.slot,
-          slotLabel: slotDefs.find((s) => s.key === e.slot)?.label ?? e.slot,
-          confidence: e.confidence,
-          note: e.note,
-          carriedForward: Boolean(e.carried_forward),
-          lastConfirmed: e.last_confirmed,
-          stale: isStale(e, snap.as_of),
-          evidence: [...(e.evidence ?? [])]
-            .sort((a, b) => b.posted_on.localeCompare(a.posted_on))
-            .map((ev) => ({ url: ev.url, post_id: ev.post_id, posted_on: ev.posted_on, stance: ev.stance, note: ev.note })),
-        })),
-    }));
+    .map((snap) => {
+      const view = viewOf(doc, snap.id);
+      const toolsOf = (slot: string) => [
+        ...new Set((view.slots.find((s) => s.key === slot)?.rigs ?? []).flatMap((r) => r.parts.filter((p) => p.tool).map((p) => p.label))),
+      ];
+      return {
+        id: snap.id,
+        as_of: snap.as_of,
+        is_current: snap.is_current,
+        view,
+        entries: [...snap.entries]
+          .sort((a, b) => (order.get(a.slot) ?? 99) - (order.get(b.slot) ?? 99))
+          .map((e): EntryInfo => ({
+            slot: e.slot,
+            slotLabel: slotDefs.find((s) => s.key === e.slot)?.label ?? e.slot,
+            confidence: e.confidence,
+            note: e.note,
+            carriedForward: Boolean(e.carried_forward),
+            lastConfirmed: e.last_confirmed,
+            stale: isStale(e, snap.as_of),
+            tools: toolsOf(e.slot),
+            evidence: [...(e.evidence ?? [])]
+              .sort((a, b) => b.posted_on.localeCompare(a.posted_on))
+              .map((ev) => ({ url: ev.url, post_id: ev.post_id, posted_on: ev.posted_on, stance: ev.stance, note: ev.note })),
+          })),
+      };
+    });
 }
 
 export function personSummaries(): PersonSummary[] {
@@ -37,12 +44,21 @@ export function personSummaries(): PersonSummary[] {
       const doc = getPersonStackDoc(p.slug);
       if (!doc || !doc.stack.listed) return [];
       const view = viewOf(doc);
-      const tools: string[] = [];
-      for (const s of view.slots) for (const r of s.rigs) for (const part of r.parts) if (part.tool && !tools.includes(part.label)) tools.push(part.label);
+      const tools: ToolChip[] = [];
+      for (const s of view.slots)
+        for (const r of s.rigs)
+          for (const part of r.parts) {
+            if (!part.tool) continue;
+            const seen = tools.find((t) => t.label === part.label);
+            if (!seen) tools.push({ label: part.label, stale: Boolean(part.stale) });
+            else if (!part.stale) seen.stale = false;
+          }
       return [{
         slug: p.slug,
         display_name: p.display_name,
         handle: p.handle,
+        x_handle: p.x_handle ?? p.handle,
+        avatar_url: view.owner.avatar_url,
         bio_note: p.bio_note,
         as_of: view.as_of,
         snapshot_count: doc.snapshots.length,

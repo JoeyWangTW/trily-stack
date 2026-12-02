@@ -6,6 +6,7 @@ import { Avatar } from "@/components/people/Avatar";
 import { PersonStack } from "@/components/people/PersonStack";
 import { correctionMailto, formatMonth } from "@/components/people/constants";
 import { snapshotInfos } from "@/components/people/personData";
+import { xProfileUrl } from "@/components/people/xAvatar";
 
 export const dynamicParams = false;
 
@@ -30,6 +31,7 @@ export default async function PersonPage({ params }: { params: Promise<{ handle:
   if (!person || !doc) notFound();
   const snapshots = snapshotInfos(doc);
   const current = snapshots.find((s) => s.is_current) ?? snapshots[0]!;
+  const xHandle = current.view.owner.handle;
 
   return (
     <main>
@@ -37,12 +39,12 @@ export default async function PersonPage({ params }: { params: Promise<{ handle:
         <Link href="/u/" className="muted">← All stacks</Link>
       </p>
       <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 18, marginBottom: 28 }}>
-        <Avatar name={person.display_name} seed={person.slug} size={76} />
+        <Avatar name={person.display_name} seed={person.slug} size={76} handle={xHandle} src={current.view.owner.avatar_url} />
         <div style={{ display: "flex", flexDirection: "column", gap: 6, flex: "1 1 320px" }}>
           <h1 style={{ margin: 0, fontSize: 34 }}>{person.display_name}</h1>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", fontSize: 14 }}>
-            {person.handle && (
-              <a href={`https://x.com/${person.handle}`} target="_blank" rel="noreferrer noopener" className="muted">{`@${person.handle}`}</a>
+            {xHandle && (
+              <a href={xProfileUrl(xHandle)} target="_blank" rel="noopener noreferrer" className="muted" style={{ fontWeight: 600 }}>{`@${xHandle}`}</a>
             )}
             {doc.stack.unofficial && (
               <span style={{ padding: "3px 10px", borderRadius: 999, background: "#fff4d6", color: "#6b4e00", fontSize: 12, fontWeight: 600 }}>
@@ -55,7 +57,7 @@ export default async function PersonPage({ params }: { params: Promise<{ handle:
         </div>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8 }}>
           <Link href="/build/" className="btn">{`${brand.ctaBuild} →`}</Link>
-          <a href={correctionMailto(person.display_name, person.handle)} style={{ fontSize: 13 }} className="muted">Request correction/removal</a>
+          <a href={correctionMailto(person.display_name, xHandle)} style={{ fontSize: 13 }} className="muted">Request correction/removal</a>
         </div>
       </header>
 
