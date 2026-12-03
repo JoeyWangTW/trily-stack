@@ -1,10 +1,13 @@
 // WP-C2: "AI Facts" label renderer. Taste and meme are separate designs (taste.tsx, meme.tsx); derivations live in model.ts.
-import type { Renderer, StackView } from "@/core/types";
+import type { Renderer, RendererProps, StackView, Tone } from "@/core/types";
 import { brand } from "@/config/brand";
 import { stackLink } from "../shared";
 import { LabelTaste } from "./taste";
 import { LabelMeme } from "./meme";
 import { clip, containsTools, isCompiled, toolsByWeight, warnings } from "./model";
+import type { LogoLayout } from "./logos";
+
+export { LOGO_LAYOUTS, LOGO_LAYOUT_NAME, type LogoLayout } from "./logos";
 
 function list(items: string[]): string {
   if (items.length <= 1) return items.join("");
@@ -43,3 +46,17 @@ export const label: Renderer = {
   components: { taste: LabelTaste, meme: LabelMeme },
   shareCopy: { taste: tasteCopy, meme: memeCopy },
 };
+
+/**
+ * Large-logo alternatives, previewed on /lab only. "current" is exactly `label.components`, which /u/, /s/ and the
+ * builder keep rendering until one of A / B is picked.
+ */
+export const labelLogoComponents: Record<LogoLayout, Renderer["components"]> = {
+  current: label.components,
+  a: { taste: (p: RendererProps) => <LabelTaste {...p} logos="a" />, meme: (p: RendererProps) => <LabelMeme {...p} logos="a" /> },
+  b: { taste: (p: RendererProps) => <LabelTaste {...p} logos="b" />, meme: (p: RendererProps) => <LabelMeme {...p} logos="b" /> },
+};
+
+export function labelComponent(logos: LogoLayout, tone: Tone): Renderer["components"][Tone] {
+  return labelLogoComponents[logos][tone];
+}
